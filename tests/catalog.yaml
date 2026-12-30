@@ -1,0 +1,2089 @@
+tests:
+  - file: tests/features/history/studySummary.test.ts
+    name: summarizeStudySessions groups duration by day and video in descending order
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the new dashboard study-time aggregation so time totals stay stable per day and video.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/history/studySummary.test.ts
+    name: summarizeStudySessions ignores non-positive active durations
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents empty or corrupt study session rows from inflating practice time.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/history/studySummary.test.ts
+    name: formatStudyDuration returns a compact hour minute second label
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps dashboard duration labels readable across short and long study sessions.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/practice/studyTimer.test.ts
+    name: isStudyTimerRunning returns true when page is focused and interaction is recent
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Defines the simplified active-study timing rule for recent foreground interaction.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/practice/studyTimer.test.ts
+    name: isStudyTimerRunning stays active while audio is playing or recording
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures active playback or recording continues counting as study time.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/practice/studyTimer.test.ts
+    name: isStudyTimerRunning returns false when page is hidden or unfocused
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents background tabs from inflating study time.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/practice/studyTimer.test.ts
+    name: isStudyTimerRunning stops after idle timeout when there is no playback
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Stops counting when the practice page has been idle too long.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/practice/playbackSpeed.test.ts
+    name: normalizePlaybackSpeed preserves fine-grained custom speeds
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the finer playback speed normalization so inputs like 0.7x and 0.9x stay available.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/practice/playbackSpeed.test.ts
+    name: normalizePlaybackSpeed clamps speeds to supported bounds
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents invalid custom speed input from pushing the practice player outside safe limits.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/practice/playbackSpeed.test.ts
+    name: parsePlaybackSpeedInput falls back safely and formatted values stay compact
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps custom speed text input predictable while displaying compact labels like 0.9x.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/practice/playbackSpeed.test.ts
+    name: YOUTUBE_SUPPORTED_PLAYBACK_RATES includes the rates YouTube accepts
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the fallback list of YouTube-accepted playback rates so snapping keeps working if getAvailablePlaybackRates is missing.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/playbackSpeed.test.ts
+    name: snapToSupportedPlaybackRate keeps values that are already supported
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures preset speed buttons (0.75x, 1.25x, etc.) pass through unchanged so the iframe actually applies them.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/playbackSpeed.test.ts
+    name: snapToSupportedPlaybackRate snaps custom speeds to the nearest supported rate
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guarantees custom inputs like 0.9x resolve to a rate YouTube will honor instead of being silently ignored.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/playbackSpeed.test.ts
+    name: snapToSupportedPlaybackRate falls back to the default when no rates are provided
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Defends against the rare case where the player reports no available playback rates.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/listenMode.test.ts
+    name: nextListenIndex advances to the next segment when more remain
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the sequential advance rule that powers the new continuous-listen mode.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/listenMode.test.ts
+    name: nextListenIndex returns null when the current segment is the last one
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Stops the listen session cleanly at the end of the transcript instead of looping.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/listenMode.test.ts
+    name: nextListenIndex returns null when there are no segments
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards listen mode against starting on tracks with no transcript segments.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/listenMode.test.ts
+    name: buildContinuousListenWindow plays from the selected sentence through the end
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures listen mode starts once and keeps the video rolling until the remaining transcript is finished.
+    lastReviewedOn: 2026-04-18
+    reviewBy: 2026-10-18
+  - file: tests/features/practice/listenMode.test.ts
+    name: findListenSegmentIndex follows playback time so subtitles switch without restarting playback
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks subtitle switching to current playback time instead of per-sentence restart boundaries.
+    lastReviewedOn: 2026-04-18
+    reviewBy: 2026-10-18
+  - file: tests/features/practice/listenMode.test.ts
+    name: shouldUseContinuousListenNavigation keeps previous and next jumps in continuous listen playback
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures previous and next controls stay in continuous listen playback instead of falling back to one-shot playback.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/listenMode.test.ts
+    name: listenTransportLabelKey presents active listening as pause instead of stop
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the listen transport button from looking like a recording stop control while listening is active.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/listenMode.test.ts
+    name: nextRepeatFlow rotates manual → auto → free → listen → manual
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the practice-flow rotation order surfaced by the M shortcut and mode picker.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/practice/listenMode.test.ts
+    name: REPEAT_FLOW_ORDER exposes the listen mode so UI pickers can render it
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the listen mode from being silently dropped from the rotation list.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/history/practiceSummary.test.ts
+    name: summarizePracticeSessions groups records by day and video in descending order
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the dashboard practice record aggregation so recent practice and durations stay accurate.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/history/practiceSummary.test.ts
+    name: summarizePracticeSessions ignores non-positive durations
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents empty or corrupt practice logs from inflating totals.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/history/practiceSummary.test.ts
+    name: formatPracticeDuration returns a compact hour minute second label
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps dashboard duration labels readable across short and long practice sessions.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/server/rateLimit.test.ts
+    name: checkRateLimit limits requests over threshold
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards in-memory rate limit threshold behavior.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/http.test.ts
+    name: returns first hop of x-forwarded-for when multiple ips
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms multi-hop forwarded header selects first client IP.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/server/http.test.ts
+    name: returns single x-forwarded-for ip
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms single-hop forwarded header returns unchanged IP.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/server/http.test.ts
+    name: trims whitespace from x-forwarded-for
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures surrounding whitespace is stripped from forwarded IP.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/server/http.test.ts
+    name: returns unknown when no forwarded header
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Verifies fallback when request lacks forwarded header.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/server/http.test.ts
+    name: returns unknown for empty x-forwarded-for
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Verifies fallback when forwarded header is empty string.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/vocabulary/words.test.ts
+    name: cleanVocabularyText trims surrounding punctuation and spaces
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures saved words are cleaned up when selected from transcript text.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/vocabulary/words.test.ts
+    name: cleanVocabularyText preserves inner punctuation and collapses whitespace
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Preserves meaningful inner punctuation while normalizing pasted input.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/vocabulary/words.test.ts
+    name: normalizeVocabularyKey lowercases and normalizes cleaned text
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents duplicate notebook entries caused by case-only differences.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/extension/endpoint.test.ts
+    name: resolveImportEndpoint returns the production URL when settings are empty
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps the extension's default delivery target on the hosted app when the user has not configured anything.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/endpoint.test.ts
+    name: DEFAULT_IMPORT_ENDPOINT targets www.shadowing.space so the bridge content script matches the final URL
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Regression guard for the apex→www redirect that otherwise prevents the bridge content script from delivering the popup handoff.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/endpoint.test.ts
+    name: resolveImportEndpoint returns the localhost URL when mode is localhost
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Enables local development workflow by letting contributors switch the extension to http://localhost:3000.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/endpoint.test.ts
+    name: resolveImportEndpoint returns the custom URL when mode is custom and URL is valid
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Supports self-hosted Shadowing Space instances by honoring a custom delivery endpoint.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/endpoint.test.ts
+    name: resolveImportEndpoint preserves ?source=extension if already present in custom URL
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the source query param from being duplicated when the user supplies a fully formed URL.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/endpoint.test.ts
+    name: resolveImportEndpoint preserves existing query params and appends source=extension
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps the import page able to detect the extension flow even when custom URLs include extra query state.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/endpoint.test.ts
+    name: resolveImportEndpoint falls back to default when custom URL is missing or invalid
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards against invalid or malicious protocols reaching chrome.tabs.create.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/endpoint.test.ts
+    name: normalizeImportEndpoint trims whitespace and rejects non-http(s) URLs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Sanitizes user-supplied URLs in the options page before persisting them.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/handoff.test.ts
+    name: createEnvelope wraps the payload with timestamp + version
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the storage envelope shape used by the popup-to-bridge handoff.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/handoff.test.ts
+    name: HANDOFF_STORAGE_KEY is a stable string constant
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents accidental key renames that would break the popup/bridge contract.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/handoff.test.ts
+    name: isEnvelopeFresh returns true within TTL
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms the freshness check accepts handoffs delivered within the configured window.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/handoff.test.ts
+    name: isEnvelopeFresh returns false after TTL elapses
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the bridge from re-delivering ancient handoffs from previous sessions.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/handoff.test.ts
+    name: isEnvelopeFresh rejects malformed envelopes
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Defends the bridge against partially written or unexpected storage shapes.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readStartMsFromRow prefers Polymer data.startMs (ms precision)
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Eliminates the ±500ms shadowing drift caused by YouTube rounding displayed timestamps to seconds.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readStartMsFromRow reads nested data.transcriptSegmentRenderer.startMs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Handles the variant Polymer shape where YouTube nests segment data under transcriptSegmentRenderer.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readStartMsFromRow also tries __data for older Polymer builds
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Covers older YouTube Polymer exposures where row data lives under __data.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readStartMsFromRow falls back to cueGroupStartOffsetMs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Accepts the alternate cue-group naming some YouTube builds use for transcript segments.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readStartMsFromRow reads modern transcript segment target-id timing
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps DOM transcript fallback working when YouTube stores segment timing in target-id instead of Polymer startMs.
+    lastReviewedOn: 2026-05-10
+    reviewBy: 2026-11-10
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readStartMsFromRow returns null when no known data path is available
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Lets the DOM reader fall back to attribute or text parsing instead of yielding garbage ms values.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readEndMsFromRow prefers explicit endMs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Uses YouTube's precise segment end timing instead of guessing from the next segment's start.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readEndMsFromRow derives endMs from startMs + durationMs when endMs missing
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Recovers precise end time from duration on YouTube builds that omit explicit endMs.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readEndMsFromRow reads modern transcript segment target-id timing
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Preserves end timing for modern transcript rows whose renderer data exposes only targetId.
+    lastReviewedOn: 2026-05-10
+    reviewBy: 2026-11-10
+  - file: tests/extension/transcriptRowTiming.test.ts
+    name: readEndMsFromRow returns null when neither endMs nor durationMs is available
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Signals to the caller that end time has to be reconstructed from neighboring segments.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/timestamp.test.ts
+    name: parseTimestampToMs handles M:SS format
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Supports DOM-based transcript extraction when YouTube returns empty caption payloads.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/timestamp.test.ts
+    name: parseTimestampToMs handles H:MM:SS format
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Handles long-form videos where timestamps cross the one-hour boundary.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/timestamp.test.ts
+    name: parseTimestampToMs returns NaN for malformed input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards the DOM reader from accepting garbage timestamp text.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/timestamp.test.ts
+    name: parseTimestampToMs tolerates whitespace around the value
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: YouTube's DOM timestamps include surrounding whitespace that must be stripped.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/summarizeTracks.test.ts
+    name: summarizeTracks returns title, video id and normalized track entries
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the popup track picker payload so UI labels and language codes stay correct.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/summarizeTracks.test.ts
+    name: summarizeTracks returns empty tracks when captions are missing
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures the popup renders a clean empty state when videos have no captions.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/summarizeTracks.test.ts
+    name: summarizeTracks returns empty summary for non-player-response input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards the popup from crashing when the player data shape is unfamiliar.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/summarizeTracks.test.ts
+    name: buildDownloadFilename composes a slug from video id + language + auto flag
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps downloaded transcript filenames consistent and identifiable.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/summarizeTracks.test.ts
+    name: buildDownloadFilename sanitizes unsafe characters from language code
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents path traversal and invalid filesystem characters in downloaded filenames.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/summarizeTracks.test.ts
+    name: buildDownloadFilename falls back to 'unknown' for empty inputs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps filenames human-readable when upstream metadata is missing.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: readPlayerResponse returns ytInitialPlayerResponse when present
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the primary YouTube player-data extraction path for the extension.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: readPlayerResponse falls back to ytplayer.config.args.player_response JSON string
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Handles the JSON-string form YouTube emits when ytInitialPlayerResponse is missing.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: readPlayerResponse falls back to ytplayer.config.args.raw_player_response object
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Covers the already-parsed object variant used by certain YouTube rollouts.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: readPlayerResponse returns null when no known shape is present
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the extension from silently operating on unknown shapes.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: readPlayerResponse tolerates malformed JSON in player_response field
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards against YouTube rollouts that emit partially serialized payloads.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: hasUsableCaptionTracks detects at least one caption track
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures the extension can distinguish video pages with and without captions.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: chooseCaptionTrack prefers manual English over auto English
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps the default track selection aligned with manual creator transcripts for better quality.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: chooseCaptionTrack honors a preferred language when available
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Supports future localization of the default track picker.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: chooseCaptionTrack falls back to the first track when preferences are unmet
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the extension from returning null when no preferred language exists.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/playerResponse.test.ts
+    name: chooseCaptionTrack returns null for empty input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Provides a defined default when no tracks are available.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/youtubeDomControls.test.ts
+    name: isTranscriptOpenControl matches visible Show transcript text without aria-label
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps the extension able to open YouTube transcript controls that expose only visible button text.
+    lastReviewedOn: 2026-05-10
+    reviewBy: 2026-11-10
+  - file: tests/extension/youtubeDomControls.test.ts
+    name: isTranscriptOpenControl matches transcript aria-label variants
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Preserves the existing aria-label matching path for transcript buttons.
+    lastReviewedOn: 2026-05-10
+    reviewBy: 2026-11-10
+  - file: tests/extension/youtubeDomControls.test.ts
+    name: isDescriptionExpandControl matches visible more text without legacy expand id
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Lets the extension expand modern YouTube descriptions when the old #expand selector is absent.
+    lastReviewedOn: 2026-05-10
+    reviewBy: 2026-11-10
+  - file: tests/extension/youtubeDomControls.test.ts
+    name: isDescriptionExpandControl does not match YouTube's more actions menu
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the description fallback from opening the video actions menu instead of the description expander.
+    lastReviewedOn: 2026-05-10
+    reviewBy: 2026-11-10
+  - file: tests/features/import/importMode.test.ts
+    name: deriveImportMode returns 'manual' when source is absent
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Default import page behavior keeps server-fetch UX visible when no extension is involved.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/importMode.test.ts
+    name: deriveImportMode returns 'extension' when source=extension is present
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension handoff URL marker so the page switches to the waiting state.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/importMode.test.ts
+    name: deriveImportMode ignores source values other than 'extension'
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents unrelated source query values from accidentally triggering extension mode.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/importMode.test.ts
+    name: reduceExtensionHandoff starts in 'awaiting' and transitions on payload_received
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms the core extension handoff transition from waiting to processing.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/importMode.test.ts
+    name: reduceExtensionHandoff transitions to 'timeout' after the grace period elapses
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guarantees that a stalled handoff shows a fallback UX instead of spinning forever.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/importMode.test.ts
+    name: reduceExtensionHandoff ignores tick once payload was received
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the timeout state machine from regressing processed imports.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/importMode.test.ts
+    name: reduceExtensionHandoff transitions from processing to error on failure
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Surfaces handoff-side failures to the user instead of silently retrying forever.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/importMode.test.ts
+    name: reduceExtensionHandoff recovers from timeout back to awaiting on payload_received
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Lets a user retry by clicking the extension again after a first-attempt timeout.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/fileImport.test.ts
+    name: parseExtensionPayloadFromText returns the payload for a well-formed JSON file
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Supports offline import by parsing JSON files downloaded from the extension.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/fileImport.test.ts
+    name: parseExtensionPayloadFromText throws a clear message for invalid JSON
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guides users past malformed JSON files with an actionable error.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/fileImport.test.ts
+    name: parseExtensionPayloadFromText throws a clear message when the schema is wrong
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents importing unrelated JSON files that happen to be well-formed.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/fileImport.test.ts
+    name: parseExtensionPayloadFromText trims leading whitespace and BOM
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Handles files annotated by OS tooling or saved with BOM encoding.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupView.test.ts
+    name: classifyTab returns 'youtube-watch' for a watch URL
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the watch-page detection used to decide whether the popup can extract captions.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupView.test.ts
+    name: classifyTab returns 'youtube-other' for non-watch YouTube pages
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Distinguishes YouTube browsing pages so the popup can show a "open a video" nudge.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupView.test.ts
+    name: classifyTab returns 'non-youtube' for unrelated URLs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Routes unrelated tabs to the welcome card instead of a misleading error.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupView.test.ts
+    name: classifyTab returns 'non-youtube' for missing or malformed URLs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Defends the popup when chrome.tabs returns a tab without a URL.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupView.test.ts
+    name: pickPopupView returns 'welcome' for non-youtube tabs regardless of first-run flag
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps the welcome card as the catch-all entry point for users on non-YouTube pages.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupView.test.ts
+    name: pickPopupView returns 'youtube-nudge' when on YouTube but not a watch page
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Gives users a clear next step when they open the popup from YouTube home or search.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupView.test.ts
+    name: pickPopupView returns 'ready' on a watch page and flags intro banner only on first run
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures first-time users see a one-time onboarding banner without blocking the main flow.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupError.test.ts
+    name: mapPopupError maps content-script-unreachable errors to a friendly refresh prompt
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Translates the most common popup failure into a clear message plus a one-click fix.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupError.test.ts
+    name: mapPopupError also matches the legacy 'Content script unreachable' message shape
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Keeps older pre-refactor error messages mapped to the same friendly card.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupError.test.ts
+    name: mapPopupError tells the user to pick a track when none is selected
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents a confusing raw stack trace when the user clicks send without choosing a track.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupError.test.ts
+    name: mapPopupError explains extraction failures and suggests a retry
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guides users past transient YouTube parsing failures with a refresh-tab suggestion.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupError.test.ts
+    name: mapPopupError maps Chrome permission denials to a helpful open-options prompt
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Points users at the Options page when a self-hosted endpoint lacks host permission.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupError.test.ts
+    name: mapPopupError falls back to a generic unknown-error entry for unexpected messages
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures unmapped failures still render as a readable card instead of a blank popup.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/extension/popupError.test.ts
+    name: mapPopupError tolerates string or null input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Defends the popup against non-Error values being thrown or returned by browser APIs.
+    lastReviewedOn: 2026-04-16
+    reviewBy: 2026-10-16
+  - file: tests/features/import/extensionImport.test.ts
+    name: createImportBundleFromExtensionPayload maps a valid payload into deterministic local records
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the browser-extension handoff format so imported videos and segments stay stable.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/import/extensionImport.test.ts
+    name: createImportBundleFromExtensionPayload rejects malformed or empty extension payloads
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents broken extension payloads from creating corrupt local practice sessions.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/features/import/extensionImport.test.ts
+    name: parseExtensionImportMessage returns payload only for the extension handoff message
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures the import page ignores unrelated window messages while accepting extension handoff events.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/app/api/transcriptErrorMapping.test.ts
+    name: maps AppError to its statusCode and includes errorCode
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms AppError propagates status, errorCode, and details to response.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/app/api/transcriptErrorMapping.test.ts
+    name: maps ZodError to 400 with fields details
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms Zod validation errors surface as 400 with field details.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/app/api/transcriptErrorMapping.test.ts
+    name: maps SyntaxError to 400
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures malformed JSON bodies map to 400 with explanatory message.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/app/api/transcriptErrorMapping.test.ts
+    name: maps unknown error to 500 with generic message
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms unknown errors are masked as generic 500 responses.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/app/api/transcriptErrorMapping.test.ts
+    name: includes request id and rate limit headers in response
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Verifies error response preserves rate limit and request id headers.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/app/api/transcriptErrorMapping.test.ts
+    name: sets Cache-Control no-store and x-request-id headers
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Verifies Cache-Control and x-request-id are present on error responses.
+    lastReviewedOn: 2026-04-15
+    reviewBy: 2026-10-15
+  - file: tests/server/youtube/url.test.ts
+    name: parseStrictYouTubeVideoId parses watch URL
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures canonical watch URLs are accepted.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/url.test.ts
+    name: parseStrictYouTubeVideoId parses short URL
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures short youtu.be URLs are accepted.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/url.test.ts
+    name: parseStrictYouTubeVideoId rejects non-youtube hosts
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents unsafe or invalid host parsing.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload parses json3
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms json3 payload conversion into transcript segments.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload parses json3 when timestamps are numeric strings
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Handles timestamp fields returned as strings.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload decodes nested html entities in json3 text
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents escaped text artifacts in caption output.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload parses xml
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms XML caption payload parsing path.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload decodes nested html entities in xml text
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Verifies XML entity decoding for user-facing text.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload decodes triple-nested html entities
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Tests maximum nesting depth handling for YouTube's double-encoded entities.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload decodes nested html entities in vtt text
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures VTT fallback format also decodes nested entities.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload handles malformed entities gracefully
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms fallback behavior for invalid HTML entities.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload parses webvtt
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Covers WEBVTT parsing fallback behavior.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload does not treat html pages as transcript xml
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents HTML error pages from being parsed as captions.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload treats empty payload as unsupported
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms empty payloads are rejected early.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments returns empty array for empty input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Baseline behavior for no input segments.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments returns single segment unchanged
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents accidental rewrites for trivial input.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments merges adjacent segments without sentence-ending punctuation
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Verifies sentence merge heuristics for fragmented captions.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments splits on sentence-ending punctuation
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures punctuation boundaries remain separate segments.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments splits when merged duration would exceed 8 seconds
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Enforces max sentence duration for practice UX.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/trackToken.test.ts
+    name: track token signs and validates payload
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Validates signed token round-trip behavior.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/trackToken.test.ts
+    name: track token rejects tampered signatures
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards signature verification against tampering.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/trackToken.test.ts
+    name: track token preserves caption URL query bytes
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Preserves encoded query bytes required by YouTube.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/service.test.ts
+    name: fetchTranscriptMetadata returns tracks from innertube player
+    category: integration
+    validity: reasonable
+    owner: shadowing-team
+    reason: Verifies metadata extraction path from mocked innertube payload.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/service.test.ts
+    name: resolveTranscriptSegments parses json3 payload
+    category: integration
+    validity: reasonable
+    owner: shadowing-team
+    reason: Checks transcript resolution from a json3 caption payload.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/service.test.ts
+    name: resolveTranscriptSegments tries exact caption URL before derived variants
+    category: integration
+    validity: reasonable
+    owner: shadowing-team
+    reason: Protects URL ordering behavior for exact signed URLs.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/server/youtube/service.test.ts
+    name: resolveTranscriptSegments falls back to vtt when other formats are empty
+    category: integration
+    validity: needs-review
+    owner: shadowing-team
+    reason: Known failing fallback behavior under current parser strategy.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/diagnostics/youtube/diagnose-payload.test.ts
+    name: diagnose caption payloads for specific video
+    category: diagnostic
+    validity: needs-review
+    owner: shadowing-team
+    reason: Manual troubleshooting aid, intentionally skipped by default.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/components/virtualWindow.test.ts
+    name: computeVisibleWindow returns overscanned window around the scrolled-to row
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Pins the first/last visible index math that drives SegmentNavigator virtualization.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/components/virtualWindow.test.ts
+    name: computeVisibleWindow clamps to list bounds
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures short lists render fully without negative indices or overflow.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/components/virtualWindow.test.ts
+    name: computeVisibleWindow falls back to full range when inputs are degenerate
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents empty / zero-height containers from hiding the entire list.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/components/virtualWindow.test.ts
+    name: isIndexInWindow inclusive on both bounds
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the "should we scroll" decision rule for active segments.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/components/virtualWindow.test.ts
+    name: scrollOffsetForIndex centers the target row within the viewport
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Pins centering math so scrolling into view lands predictably.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/components/virtualWindow.test.ts
+    name: scrollOffsetForIndex clamps to the top and bottom of the list
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents scroll beyond scrollable area on edge indices.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/components/errorBoundary.test.ts
+    name: ErrorBoundary.getDerivedStateFromError stores the thrown error in state
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Pins the React error-to-state derivation for the feature-level boundary.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/components/errorBoundary.test.ts
+    name: ErrorBoundary.getDerivedStateFromError returns a fresh state object each call
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards against reusing the same state reference, which would break React reconciliation.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/modeCapabilities.test.ts
+    name: manual mode pauses playback on record and ends in attempt review
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Pins the manual-mode capability row so behavior remains table-driven.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/modeCapabilities.test.ts
+    name: auto mode auto-advances after a take and does not pause playback on record
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks auto-mode auto-advance contract.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/modeCapabilities.test.ts
+    name: free mode plays a range and owns its own recording storage
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks free-mode capability row including continuity=range.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/modeCapabilities.test.ts
+    name: listen mode plays segments sequentially and keeps the session alive after a take
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks listen-mode opportunistic-shadow contract.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/modeCapabilities.test.ts
+    name: MODE_CAPABILITIES covers every repeat flow exactly once
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Fails fast when a new RepeatFlow is introduced without a capability row.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/scripts/compareKeys.test.ts
+    name: flattenKeys produces dot-separated leaf paths
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the flatten contract used by i18n:check to compare locale key sets.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/scripts/compareKeys.test.ts
+    name: flattenKeys records an empty object as a leaf so locale drift stays visible
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guards against accidental empty namespaces hiding missing translations.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/scripts/compareKeys.test.ts
+    name: diffKeySets reports keys missing from candidate and extras that do not exist in reference
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures i18n drift reports name both kinds of divergence clearly.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/scripts/compareKeys.test.ts
+    name: diffKeySets returns empty arrays when the two sets match
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the ci:local gate from flagging clean locales.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/segmentWatcher.test.ts
+    name: hasReachedSegmentEnd returns true once current time meets the end
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Pins the boundary predicate used for segment-end polling.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/segmentWatcher.test.ts
+    name: hasReachedSegmentEnd accepts tolerance so near-misses still count as reached
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents regressions where tiny timing slop would miss the boundary.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/segmentWatcher.test.ts
+    name: hasReachedSegmentEnd honors a custom tolerance
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the custom-tolerance override so callers can tune precision.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/segmentWatcher.test.ts
+    name: startSegmentWatcher fires onReached exactly once when current time crosses end
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures the watcher does not double-fire when the player stalls past the boundary.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/features/practice/segmentWatcher.test.ts
+    name: startSegmentWatcher cancel stops polling and suppresses onReached
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guarantees clean teardown on navigation/pause so no stray timers linger.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/lib/growableFloat32Buffer.test.ts
+    name: push appends and snapshot length tracks writes
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the push/length/snapshot contract for the live waveform buffer.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/lib/growableFloat32Buffer.test.ts
+    name: snapshot returns a view over the same underlying storage when no growth
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents regression back to per-frame Float32Array allocation.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/lib/growableFloat32Buffer.test.ts
+    name: capacity grows geometrically on overflow and preserves existing values
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Guarantees amortized O(1) push so long recordings remain smooth.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/lib/growableFloat32Buffer.test.ts
+    name: reset zeros length without releasing capacity
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures the buffer is reusable across consecutive recordings without reallocation.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/lib/growableFloat32Buffer.test.ts
+    name: freeze returns an independent copy whose buffer is detached from storage
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Confirms the stopped-recording snapshot is safe to retain across further pushes.
+    lastReviewedOn: 2026-04-17
+    reviewBy: 2026-10-17
+  - file: tests/lib/thumbnail.test.ts
+    name: buildThumbnailCandidates keeps the original YouTube URL first and appends size fallbacks
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/thumbnail.test.ts
+    name: buildThumbnailCandidates adds a jpg equivalent for webp thumbnail URLs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/thumbnail.test.ts
+    name: buildThumbnailCandidates upgrades protocol-relative and http YouTube URLs to https
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/thumbnail.test.ts
+    name: buildThumbnailCandidates de-duplicates repeated candidates and is idempotent
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/thumbnail.test.ts
+    name: buildThumbnailCandidates returns a single https candidate for non-YouTube URLs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/thumbnail.test.ts
+    name: buildThumbnailCandidates returns an empty list for missing or blank input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/thumbnail.test.ts
+    name: buildThumbnailCandidates leaves YouTube URLs without a video path untouched
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/thumbnail.test.ts
+    name: normalizeThumbnailUrl trims input and forces https
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/thumbnail.test.ts
+    name: normalizeThumbnailUrl returns undefined for blank or unparseable values
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks thumbnail fallback behavior so dashboard cards recover from missing YouTube rendition variants and non-https URLs.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/panelSplit.test.ts
+    name: split ratio constants keep the video pane dominant by default
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the practice split-pane ratio math used by the draggable video/sentence divider.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/panelSplit.test.ts
+    name: clampSplitRatio keeps ratios inside the supported range and falls back for invalid input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the practice split-pane ratio math used by the draggable video/sentence divider.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/panelSplit.test.ts
+    name: parseStoredSplitRatio restores valid values and ignores garbage or out-of-range input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the practice split-pane ratio math used by the draggable video/sentence divider.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/panelSplit.test.ts
+    name: splitRatioFromPointer converts pointer position into a clamped ratio
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the practice split-pane ratio math used by the draggable video/sentence divider.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/panelSplit.test.ts
+    name: nextSplitRatioForKeyboard steps with arrows and clamps at the bounds
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the practice split-pane ratio math used by the draggable video/sentence divider.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/panelSplit.test.ts
+    name: formatSplitColumns renders percentage widths that add up to 100%
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the practice split-pane ratio math used by the draggable video/sentence divider.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: isSameOriginUrl treats the default port and trailing slash as the same origin
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: isSameOriginUrl rejects different schemes, ports, subdomains, and hosts
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: isSameOriginUrl resolves relative and protocol-relative URLs against the worker origin
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: isSameOriginUrl returns false for malformed URLs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: sameOriginOnlyMatcher blocks cross-origin image URLs before the regex runs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: sameOriginOnlyMatcher delegates same-origin URLs to regex matchers
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: sameOriginOnlyMatcher delegates same-origin URLs to string matchers
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: sameOriginOnlyMatcher delegates function matchers with the original options object
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: sameOriginOnlyMatcher skips function matchers for cross-origin URLs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: restrictRuntimeCachingToSameOrigin preserves entry order and does not mutate the input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/lib/swRuntimeCaching.test.ts
+    name: restrictRuntimeCachingToSameOrigin keeps handlers and other runtime-caching fields
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents the PWA service worker from intercepting cross-origin requests its CSP blocks (broken dashboard thumbnails).
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: readTranscriptTextFromRow reads modern transcript-segment-view-model text
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: readTranscriptTextFromRow ignores visually hidden a11y spoken-time labels
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: readTranscriptTextFromRow still reads text hosted on an aria-hidden element
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: readTranscriptTextFromRow drops aria-hidden descendants inside the text host
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: readTranscriptTextFromRow falls back to legacy segment-text
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: resolveTranscriptRowTiming parses the modern timestamp element
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: resolveTranscriptRowTiming ignores a11y spoken-time labels in the timestamp element
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: resolveTranscriptRowTiming prefers Polymer millisecond data over displayed text
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: resolveTranscriptRowTiming falls back to a data-start-ms attribute
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: resolveTranscriptRowTiming returns null when a row has no timing signal
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: mergeTranscriptRows dedupes rows repeated across scroll batches
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: mergeTranscriptRows keeps rows collected before scrolling
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: dedupeTranscriptSegments normalizes whitespace and sorts by startMs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: dedupeTranscriptSegments keeps the longer known endMs for duplicate rows
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: fillTranscriptEndMs fills each end from the next start and pads the last segment
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: fillTranscriptEndMs keeps explicit end times and recomputes invalid ones
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: parseTranscriptTimestamp parses M:SS and H:MM:SS timestamps
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: parseTranscriptTimestamp rejects spoken-time labels and malformed values
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: extractTranscriptTimestamp finds a visual timestamp inside mixed a11y text
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: normalizeTranscriptText collapses whitespace and non-breaking spaces
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptDomComplete.test.ts
+    name: shouldScrollTranscript requires real overflow beyond a noise threshold
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the extension complete-transcript DOM pass across modern YouTube panel variants and virtualized scroll batches.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: buildItemOffsets returns prefix-sum boundaries using measured heights and estimates
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: buildItemOffsets falls back to the estimate for non-finite or non-positive measurements
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: buildItemOffsets handles empty counts and invalid estimates
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: indexAtOffset finds the row whose slot contains the offset
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: indexAtOffset clamps at both ends and handles degenerate input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: computeVisibleWindowByOffsets derives the window from variable row offsets
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: computeVisibleWindowByOffsets clamps to list bounds and never inverts the window
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: computeVisibleWindowByOffsets falls back to the full range for degenerate inputs
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: scrollOffsetForIndexByOffsets centers variable-height rows
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: scrollOffsetForIndexByOffsets clamps to the top and bottom of the list
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: scrollOffsetForIndexByOffsets handles degenerate input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: adjustScrollTopForMeasurements shifts scrollTop for rows above the viewport
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: adjustScrollTopForMeasurements ignores rows at or below the viewport start
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: adjustScrollTopForMeasurements guards against invalid input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload rejects html error pages that use html and body without a doctype
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript parsing and sentence segmentation so caption tracks stay complete and correctly timed.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/server/youtube/segments.test.ts
+    name: parseTranscriptPayload parses srv3 timedtext xml that contains a body element
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript parsing and sentence segmentation so caption tracks stay complete and correctly timed.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments merges continuous speech cues without sentence-ending punctuation
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript parsing and sentence segmentation so caption tracks stay complete and correctly timed.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments splits when the pause between cues exceeds the gap threshold
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript parsing and sentence segmentation so caption tracks stay complete and correctly timed.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments splits when merged text would exceed the length cap
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript parsing and sentence segmentation so caption tracks stay complete and correctly timed.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/server/youtube/segments.test.ts
+    name: mergeSegments preserves every cue text exactly once
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript parsing and sentence segmentation so caption tracks stay complete and correctly timed.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll collects all 2,000 virtualized rows when the adaptive budget suffices
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll reports an incomplete budget sweep instead of silently truncating
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll completes a list without real overflow in a single pass
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll reports step_cap when the scroll step limit is reached
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll reports stalled when the container refuses to scroll
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll reports stalled when the container has no measurable viewport
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll never skips rows when rows hydrate one snapshot late
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll restores the caller's original scroll position
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: computeTranscriptScrollBudgetMs scales past the old fixed 10s budget
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: computeTranscriptScrollBudgetMs clamps between 15s and 90s
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: computeWindowAroundIndex centers a viewport-sized window on the target row
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: computeWindowAroundIndex clamps to the list bounds
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/components/virtualWindow.test.ts
+    name: computeWindowAroundIndex handles degenerate input
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks variable-height virtual-list math so every sentence stays reachable and the active row scrolls into view.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll still sweeps a fully rendered list and proves completeness
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll does not complete from a stale DOM when rendering lags 120ms
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll reports render_timeout when a scroll step never re-renders
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll reports missing_rows when the last row never renders at the bottom
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll collects all 20 rows when the viewport first shows 19
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks the transcript DOM sweep completeness contract so long virtualized transcripts are never silently truncated.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: buildRenderSignature distinguishes same-count windows without data attributes
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript DOM-sweep completeness and render-signature evidence for long virtualized transcripts.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: buildRenderSignature falls back to row position when no identity is available
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript DOM-sweep completeness and render-signature evidence for long virtualized transcripts.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll detects a missing short final row with uneven heights
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript DOM-sweep completeness evidence, including uneven row heights and container padding.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/extension/transcriptScrollCompleteness.test.ts
+    name: collectTranscriptRowsByScroll ignores legitimate container bottom padding
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Locks transcript DOM-sweep completeness evidence, including uneven row heights and container padding.
+    lastReviewedOn: 2026-11-03
+    reviewBy: 2027-05-03
+  - file: tests/features/vocabulary/study.test.ts
+    name: Vietnamese lookup and Leitner scheduling
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Checks language mapping, deadlines and grade effects.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30

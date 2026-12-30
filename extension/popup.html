@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Shadowing Space Importer</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --fg: #1f2328;
+        --muted: #656d76;
+        --border: #d0d7de;
+        --accent: #0969da;
+        --accent-fg: #ffffff;
+        --success: #1a7f37;
+        --warning: #9a6700;
+        --error: #d1242f;
+        --surface: rgba(31, 111, 235, 0.06);
+        --surface-strong: rgba(31, 111, 235, 0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1117;
+          --fg: #e6edf3;
+          --muted: #8b949e;
+          --border: #30363d;
+          --accent: #4493f8;
+          --accent-fg: #0b1220;
+          --success: #3fb950;
+          --warning: #d29922;
+          --error: #f85149;
+          --surface: rgba(31, 111, 235, 0.1);
+          --surface-strong: rgba(31, 111, 235, 0.18);
+        }
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      body {
+        width: 360px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .header-title {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      header h1 {
+        font-size: 13px;
+        margin: 0;
+        font-weight: 600;
+      }
+      header .subtitle {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      header a {
+        color: var(--muted);
+        font-size: 12px;
+        text-decoration: none;
+        flex-shrink: 0;
+        margin-left: 8px;
+      }
+      header a:hover {
+        color: var(--fg);
+      }
+      main {
+        padding: 12px 14px;
+      }
+      section + section {
+        margin-top: 14px;
+      }
+      .video {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .video img {
+        width: 80px;
+        height: 45px;
+        object-fit: cover;
+        border-radius: 4px;
+        background: var(--surface);
+        flex-shrink: 0;
+      }
+      .video-meta {
+        min-width: 0;
+      }
+      .video-title {
+        font-weight: 500;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+      .video-id {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      h2 {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        margin: 0 0 6px;
+        font-weight: 600;
+      }
+      .track-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        max-height: 180px;
+        overflow-y: auto;
+      }
+      .track-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .track-item:hover {
+        background: var(--surface);
+      }
+      .track-item input[type="radio"] {
+        margin: 0;
+      }
+      .track-item-label {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .track-item-lang {
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+      }
+      .badge-auto {
+        color: var(--warning);
+        font-size: 11px;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      button {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--fg);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+        font-family: inherit;
+        text-align: left;
+      }
+      button:hover:not(:disabled) {
+        background: var(--surface);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-fg);
+      }
+      button.primary:hover:not(:disabled) {
+        filter: brightness(1.1);
+        background: var(--accent);
+      }
+      .status {
+        background: var(--surface);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 12px;
+        min-height: 18px;
+        white-space: pre-wrap;
+        border-left: 3px solid var(--muted);
+      }
+      .status.ok {
+        border-left-color: var(--success);
+      }
+      .status.warning {
+        border-left-color: var(--warning);
+      }
+      .status.error {
+        border-left-color: var(--error);
+        color: var(--error);
+      }
+      .log {
+        margin-top: 6px;
+      }
+      .log summary {
+        font-size: 11px;
+        color: var(--muted);
+        cursor: pointer;
+        user-select: none;
+      }
+      .log pre {
+        max-height: 140px;
+        overflow: auto;
+        background: rgba(128, 128, 128, 0.08);
+        padding: 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        margin: 4px 0 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      /* Empty-state cards (welcome / youtube-nudge) */
+      .empty-card {
+        padding: 6px 2px 2px;
+      }
+      .empty-card h2.card-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--fg);
+        text-transform: none;
+        letter-spacing: 0;
+        margin: 0 0 6px;
+      }
+      .empty-card p {
+        margin: 0 0 12px;
+        color: var(--muted);
+      }
+      .empty-card ol {
+        margin: 0 0 14px;
+        padding-left: 20px;
+        color: var(--fg);
+      }
+      .empty-card ol li + li {
+        margin-top: 4px;
+      }
+      .empty-card .cta-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .empty-card .cta-row button {
+        text-align: center;
+      }
+
+      /* First-run banner above the ready view */
+      .intro-banner {
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 12px;
+        color: var(--fg);
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .intro-banner-body {
+        flex: 1;
+      }
+      .intro-banner strong {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .intro-banner button.dismiss {
+        appearance: none;
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 16px;
+        line-height: 1;
+        padding: 0 2px;
+      }
+      .intro-banner button.dismiss:hover {
+        color: var(--fg);
+      }
+
+      /* Error card: structured failure state with optional next-action button. */
+      .error-card {
+        border: 1px solid var(--error);
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: rgba(209, 36, 47, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        .error-card {
+          background: rgba(248, 81, 73, 0.08);
+        }
+      }
+      .error-card .error-title {
+        font-weight: 600;
+        color: var(--error);
+        margin-bottom: 2px;
+      }
+      .error-card .error-body {
+        color: var(--fg);
+        font-size: 12px;
+      }
+      .error-card .error-actions {
+        margin-top: 8px;
+        display: flex;
+        gap: 6px;
+      }
+      .error-card .error-actions button {
+        text-align: center;
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-title">
+        <h1>Shadowing Space</h1>
+        <span class="subtitle">Import YouTube captions for shadowing practice</span>
+      </div>
+      <a href="#" id="open-options">Options</a>
+    </header>
+    <main>
+      <!-- Welcome view: shown when the active tab isn't YouTube at all. -->
+      <section class="empty-card" id="welcome-view" hidden>
+        <h2 class="card-title">Import captions from YouTube</h2>
+        <p>
+          This extension reads the captions of a YouTube video you have open and sends them into
+          Shadowing Space so you can practice shadowing.
+        </p>
+        <ol>
+          <li>Open a YouTube video (any <code>youtube.com/watch</code> page).</li>
+          <li>Click this toolbar icon again.</li>
+          <li>Pick a caption track, then send or download it.</li>
+        </ol>
+        <div class="cta-row">
+          <button class="primary" type="button" id="welcome-open-youtube">Open YouTube</button>
+        </div>
+      </section>
+
+      <!-- YouTube-nudge view: on youtube.com but not a watch page. -->
+      <section class="empty-card" id="youtube-nudge-view" hidden>
+        <h2 class="card-title">Open a specific video first</h2>
+        <p>
+          You are on YouTube, but not on a video page. Pick any video (its URL will look like
+          <code>youtube.com/watch?v=…</code>), then click this icon again.
+        </p>
+        <div class="cta-row">
+          <button type="button" id="nudge-reload">Try again</button>
+        </div>
+      </section>
+
+      <!-- Ready view: full watch-page flow. -->
+      <div id="ready-view" hidden>
+        <section class="intro-banner" id="intro-banner" hidden>
+          <div class="intro-banner-body">
+            <strong>Welcome! Here is how this works:</strong>
+            Pick a caption track below, then <em>Send &amp; start practicing</em> opens the video in
+            Shadowing Space. <em>Download JSON</em> saves it for offline import later.
+          </div>
+          <button type="button" class="dismiss" id="intro-banner-dismiss" aria-label="Dismiss">
+            ×
+          </button>
+        </section>
+
+        <section class="video" id="video-block" hidden>
+          <img id="video-thumbnail" alt="" />
+          <div class="video-meta">
+            <div class="video-title" id="video-title"></div>
+            <div class="video-id" id="video-id"></div>
+          </div>
+        </section>
+
+        <section id="tracks-section" hidden>
+          <h2>Caption track</h2>
+          <div class="track-list" id="track-list" role="radiogroup"></div>
+        </section>
+
+        <section id="actions-section" hidden>
+          <div class="actions">
+            <button class="primary" type="button" id="send-btn">Send &amp; start practicing</button>
+            <button type="button" id="download-btn">Download JSON</button>
+          </div>
+        </section>
+
+        <section>
+          <div id="status" class="status" role="status" aria-live="polite">
+            Reading caption tracks…
+          </div>
+          <div id="error-card" class="error-card" role="alert" hidden>
+            <div class="error-title" id="error-title"></div>
+            <div class="error-body" id="error-body"></div>
+            <div class="error-actions" id="error-actions"></div>
+          </div>
+          <details class="log" id="log-details">
+            <summary id="log-summary">Details (0)</summary>
+            <pre id="log-output"></pre>
+          </details>
+        </section>
+      </div>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

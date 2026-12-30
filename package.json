@@ -1,0 +1,63 @@
+{
+  "name": "shadowing-space",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Zhang Shen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/realzhangshen/shadowing_space.git"
+  },
+  "bugs": {
+    "url": "https://github.com/realzhangshen/shadowing_space/issues"
+  },
+  "homepage": "https://shadowing.space",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:status",
+    "test:status": "node --import tsx scripts/tests/status.ts",
+    "test:all": "node --import tsx scripts/tests/status.ts --all",
+    "test:catalog": "node --import tsx scripts/tests/status.ts --catalog-only",
+    "lint": "eslint app/ src/ middleware.ts",
+    "lint:fix": "eslint app/ src/ middleware.ts --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "i18n:check": "node --import tsx scripts/i18n/check.ts",
+    "ci:local": "npm run typecheck && npm run lint && npm run format:check && npm run i18n:check && npm run test && TRACK_TOKEN_SECRET=local-ci-dummy npm run build",
+    "prepare": "git config core.hooksPath .hooks || true"
+  },
+  "dependencies": {
+    "@serwist/next": "^9.5.6",
+    "@swc/helpers": "^0.5.19",
+    "@vercel/analytics": "^1.6.1",
+    "@vercel/speed-insights": "^1.3.1",
+    "dexie": "^4.0.11",
+    "next": "^15.1.0",
+    "next-intl": "^4.8.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "undici": "^7.22.0",
+    "zod": "^3.24.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.5",
+    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@types/node": "^22.12.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@typescript-eslint/eslint-plugin": "^8.57.0",
+    "@typescript-eslint/parser": "^8.57.0",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^15.5.12",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "serwist": "^9.5.6",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
