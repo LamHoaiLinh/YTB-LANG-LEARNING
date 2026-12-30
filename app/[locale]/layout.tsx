@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
@@ -122,6 +123,9 @@ export default async function LocaleLayout({
         </a>
         <AppHeader />
         <main id="main-content" tabIndex={-1} className="page-wrap">
+          <Link href="/review" className="text-btn">
+            Ôn tập chung · SRS
+          </Link>
           {children}
         </main>
       </div>

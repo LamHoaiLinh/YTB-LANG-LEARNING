@@ -2053,3 +2053,58 @@ kbd {
 .study-actions button {
   flex: 1 1 auto;
 }
+.lab {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+  text-align: left;
+}
+.lab :is(input, textarea, select, button) {
+  max-width: 100%;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #8798ac80;
+  border-radius: 10px;
+  padding: 9px;
+  margin: 3px 2px;
+  min-height: 40px;
+}
+.lab option {
+  color: #182633;
+  background: white;
+}
+.lab button,
+.lab summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.lab button:hover,
+.lab button:focus-visible {
+  background: #159d8622;
+}
+.lab textarea {
+  display: block;
+  width: 98%;
+  min-height: 75px;
+}
+.lab input[type="number"] {
+  width: 84px;
+}
+.lab summary {
+  padding: 9px 0;
+}
+.lab details {
+  border-top: 1px solid #8396a74a;
+}
+.lab small {
+  color: inherit;
+}
+.lab button:first-of-type {
+  color: #118672;
+}
+.lab p {
+  white-space: pre-line;
+}

@@ -25,6 +25,8 @@ const ESTIMATED_ITEM_HEIGHT_PX = 64;
 const OVERSCAN = 8;
 
 type SegmentNavigatorProps = {
+  levels?: Map<string, number>;
+  lang?: string;
   segments: SegmentRecord[];
   currentIndex: number;
   onSelectSegment: (index: number) => void;
@@ -39,6 +41,8 @@ type SegmentNavigatorProps = {
 };
 
 export const SegmentNavigator = memo(function SegmentNavigator({
+  levels,
+  lang,
   segments,
   currentIndex,
   onSelectSegment,
@@ -545,7 +549,26 @@ export const SegmentNavigator = memo(function SegmentNavigator({
                 {index + 1}
               </span>
               <p className={transcriptHidden ? "segment-text segment-blurred" : "segment-text"}>
-                {segment.text}
+                {levels
+                  ? Array.from(
+                      new Intl.Segmenter(lang, { granularity: "word" }).segment(segment.text),
+                    ).map(({ segment: w, index, isWordLike }) => {
+                      const b = levels.get(w.toLowerCase());
+                      return isWordLike ? (
+                        <span
+                          key={index}
+                          style={{
+                            background:
+                              b === undefined ? "#e45b541c" : b >= 3 ? "#29b77950" : "#ffb52654",
+                          }}
+                        >
+                          {w}
+                        </span>
+                      ) : (
+                        w
+                      );
+                    })
+                  : segment.text}
               </p>
             </div>
           );

@@ -1,4 +1,5 @@
 "use client";
+import { ImportTools } from "@/lab/ImportTools";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -542,6 +543,14 @@ export function ImportClient(): JSX.Element {
         />
       </label>
 
+      <ImportTools
+        url={youtubeUrl}
+        choose={(v) => {
+          setYoutubeUrl(v);
+          setFetchResult(null);
+          setSelectedTrackToken("");
+        }}
+      />
       <div className="proxy-row">
         <label className="proxy-toggle">
           <input

@@ -17,6 +17,8 @@ export type TrackRecord = {
 };
 
 export type SegmentRecord = {
+  vi?: string;
+  grammarData?: string;
   id: string;
   trackId: string;
   index: number;

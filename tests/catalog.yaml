@@ -2087,3 +2087,11 @@ tests:
     reason: Checks language mapping, deadlines and grade effects.
     lastReviewedOn: 2026-12-31
     reviewBy: 2027-06-30
+  - file: tests/features/vocabulary/lab.test.ts
+    name: Merge fragments, validate grammar and compare dictation
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Exercise validation and sentence boundaries.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30

@@ -89,8 +89,20 @@ function loadYouTubeApi(): Promise<void> {
 }
 
 export type YouTubeSegmentPlayerHandle = {
-  playSegment: (startMs: number, endMs: number, speed: PlaybackSpeed) => void;
-  toggleSegment: (startMs: number, endMs: number, speed: PlaybackSpeed) => void;
+  playSegment: (
+    startMs: number,
+    endMs: number,
+    speed: PlaybackSpeed,
+    repeats?: number,
+    gap?: number,
+  ) => void;
+  toggleSegment: (
+    startMs: number,
+    endMs: number,
+    speed: PlaybackSpeed,
+    repeats?: number,
+    gap?: number,
+  ) => void;
   playContinuous: (
     startMs: number,
     endMs: number,
@@ -137,7 +149,9 @@ export const YouTubeSegmentPlayer = forwardRef<
     return (player?.getCurrentTime?.() ?? 0) * 1_000;
   }, []);
 
+  const repeatTimer = useRef<number | undefined>(undefined);
   const clearTimers = () => {
+    window.clearTimeout(repeatTimer.current);
     if (segmentWatcherRef.current) {
       segmentWatcherRef.current.cancel();
       segmentWatcherRef.current = null;
@@ -229,7 +243,7 @@ export const YouTubeSegmentPlayer = forwardRef<
   }, [isReady, videoId]);
 
   const seekAndPlay = useCallback(
-    (startMs: number, endMs: number, speed: PlaybackSpeed) => {
+    (startMs: number, endMs: number, speed: PlaybackSpeed, repeats = 1, gap = 0) => {
       clearTimers();
       const startSeconds = Math.max(0, startMs / 1_000);
 
@@ -243,6 +257,11 @@ export const YouTubeSegmentPlayer = forwardRef<
         onReached: () => {
           segmentWatcherRef.current = null;
           playerRef.current?.pauseVideo();
+          if (repeats > 1)
+            repeatTimer.current = window.setTimeout(
+              () => seekAndPlay(startMs, endMs, speed, repeats - 1, gap),
+              gap,
+            );
         },
       });
     },
@@ -252,9 +271,9 @@ export const YouTubeSegmentPlayer = forwardRef<
   useImperativeHandle(
     ref,
     () => ({
-      playSegment: (startMs, endMs, speed) => {
+      playSegment: (startMs, endMs, speed, repeats, gap) => {
         if (!isReady || !playerRef.current) return;
-        seekAndPlay(startMs, endMs, speed);
+        seekAndPlay(startMs, endMs, speed, repeats, gap);
       },
       toggleSegment: (startMs, endMs, speed) => {
         if (!isReady || !playerRef.current) return;

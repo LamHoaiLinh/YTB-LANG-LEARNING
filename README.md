@@ -11,3 +11,19 @@ Mở **Ôn SRS** trong bài. Xem nghĩa rồi chọn Quên (10 phút), Nhớ (t�
 Dùng Node.js 22, chạy npm ci, sao chép .env.example thành .env.local, đặt TRACK_TOKEN_SECRET ngẫu nhiên riêng và chạy npm run dev. Mở http://localhost:3000. Kiểm tra bằng npm test và npm run build.
 
 Khi triển khai chọn Next.js trên Vercel, đặt TRACK_TOKEN_SECRET trong Environment Variables và NEXT_PUBLIC_SITE_URL thành địa chỉ triển khai. Không đưa khóa vào Git. Ứng dụng cần máy chủ để lấy phụ đề. YouTube có thể hạn chế truy cập từ máy chủ. Xem README-UPSTREAM.md để biết thêm về cấu hình gốc.
+
+## Luyện tập và ôn chung
+
+Trong bài học, chọn câu và chế độ luyện. Chọn số lần, khoảng nghỉ 0–60 giây rồi bấm Lặp câu. Dừng để hủy cả thời gian chờ. Chế độ nhìn nghĩa dùng bản dịch tự nhập hoặc nút Dịch câu (gửi câu đến MyMemory). Người học tự đối chiếu phần nói. Sửa nội dung và mốc giây trong Sửa phụ đề và thời gian. Nên mở lại bài trong lịch sử vì nhập lại cùng bản phụ đề có thể thay thế nội dung đã chỉnh.
+
+Ngữ pháp và bài tập AI → Sao chép prompt → gửi cho trợ lý AI bạn chọn → dán JSON hoặc chọn tệp → Nhập bài. Mỗi câu có bộ bài riêng. Đáp án mở cần tự đối chiếu theo mẫu.
+
+Bấm Đưa câu vào sổ từ hoặc chọn cụm từ, kiểm tra nghĩa rồi Lưu từ. Ôn tập chung ở đầu trang gom thẻ đến hạn. Mọi chế độ dùng chung lịch. Nghe mẫu dùng giọng trên thiết bị, liên kết câu gốc mở lại video. Từ đề xuất xếp theo tần suất trong phụ đề, bỏ từ đã lưu. Màu trên transcript dựa vào từng từ và bậc SRS.
+
+## Cấu hình tùy chọn
+
+Thêm các biến máy chủ vào .env.local và khởi động lại. Không commit tệp này.
+
+- Playlist công khai cần bật YouTube Data API v3, đặt YOUTUBE_API_KEY ở máy chủ. Dán link có list= vào ô YouTube, nhập tên khóa rồi nhập playlist. Chọn từng bài để lấy phụ đề. Danh sách lưu tại trình duyệt.
+- Ghép nhanh dựa vào nhịp nghỉ và dấu câu, tạo bản mới. Ghép ngữ nghĩa cần chạy Ollama trên cùng máy, cổng 11434. Ví dụ chạy ollama pull qwen2.5:3b rồi đặt LOCAL_GROUP_MODEL=qwen2.5:3b. Mở http://localhost:3000. Mỗi lượt xử lý tối đa 40 dòng. Nội dung gốc không bị sửa.
+- Whisper chạy trên máy cá nhân qua http://localhost:3000. Cài Python 3.11, chạy python -m pip install -U faster-whisper yt-dlp yt-dlp-ejs và cài Deno để hỗ trợ YouTube. Đặt LOCAL_WHISPER=1 và nếu cần PYTHON_BIN là đường dẫn python. Chạy npm run dev -- --hostname 127.0.0.1 và mở http://127.0.0.1:3000. Dán URL video được phép tải, chọn Video không có CC → Tạo phụ đề. Lần đầu cần mạng để tải mô hình base. Audio tạm được dọn khi xử lý xong bình thường. Video bị hạn chế truy cập có thể không xử lý được. Không bật trên máy chủ công cộng. Không hỗ trợ hai chức năng AI cục bộ trên Vercel.

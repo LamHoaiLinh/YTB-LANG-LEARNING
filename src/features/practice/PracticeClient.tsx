@@ -1,4 +1,7 @@
 "use client";
+import { liveQuery } from "dexie";
+import { db } from "@/features/storage/db";
+import { Lab } from "@/lab/Lab";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -104,9 +107,11 @@ export function PracticeClient({ videoId, trackId }: PracticeClientProps): JSX.E
   const [resumeMessage, setResumeMessage] = useState<string | undefined>();
   const [waveformBlob, setWaveformBlob] = useState<Blob | null>(null);
   const [showWaveformUnavailableHint, setShowWaveformUnavailableHint] = useState(false);
+  const [exercise, changeExercise] = useState("Shadowing");
   const [wordDraft, setWordDraft] = useState("");
   const [wordFeedback, setWordFeedback] = useState<string | undefined>();
   const [selectedWordSourceIndex, setSelectedWordSourceIndex] = useState<number | null>(null);
+  const [levels, setLevels] = useState(new Map<string, number>());
   const [vocabularyItems, setVocabularyItems] = useState<VocabularyRecord[]>([]);
   const [playerReadyTick, setPlayerReadyTick] = useState(0);
 
@@ -211,6 +216,12 @@ export function PracticeClient({ videoId, trackId }: PracticeClientProps): JSX.E
     const entries = await listVocabularyWords({ trackId: nextTrackId });
     setVocabularyItems(entries);
   }, []);
+  useEffect(() => {
+    const sub = liveQuery(() => db.vocabulary.toArray()).subscribe((entries) =>
+      setLevels(new Map(entries.map((v) => [v.normalizedWord, v.review?.box ?? 0]))),
+    );
+    return () => sub.unsubscribe();
+  }, []);
 
   const loadSession = useCallback(async () => {
     setIsLoading(true);
@@ -238,7 +249,13 @@ export function PracticeClient({ videoId, trackId }: PracticeClientProps): JSX.E
         throw new Error(t("errorNoSentence"));
       }
 
-      const safeIndex = Math.min(initial.progress?.currentIndex ?? 0, usableSegments.length - 1);
+      const requested = new URLSearchParams(window.location.search).get("sentence");
+      const safeIndex = Math.min(
+        requested && /^\d+$/.test(requested)
+          ? Number(requested)
+          : (initial.progress?.currentIndex ?? 0),
+        usableSegments.length - 1,
+      );
       resetForSession(safeIndex);
       setSession({
         video: initial.video,
@@ -540,7 +557,9 @@ export function PracticeClient({ videoId, trackId }: PracticeClientProps): JSX.E
               data-vocabulary-source="current"
               data-segment-index={displayedSegmentIndex}
               className={
-                transcriptHidden ? "current-sentence current-sentence-blurred" : "current-sentence"
+                exercise !== "Shadowing" || transcriptHidden
+                  ? "current-sentence current-sentence-blurred"
+                  : "current-sentence"
               }
             >
               {displayedSegment?.text ?? t("noSegment")}
@@ -611,6 +630,37 @@ export function PracticeClient({ videoId, trackId }: PracticeClientProps): JSX.E
             })}
           />
 
+          {displayedSegment && (
+            <Lab
+              s={displayedSegment}
+              all={segments}
+              lang={session.track.languageCode}
+              play={(n, g) =>
+                playerRef.current?.playSegment(
+                  displayedSegment.startMs,
+                  displayedSegment.endMs,
+                  playbackSpeed,
+                  n,
+                  g,
+                )
+              }
+              stop={() => playerRef.current?.pause()}
+              mode={exercise}
+              change={changeExercise}
+              patch={(x) =>
+                setSession((prev) =>
+                  prev
+                    ? { ...prev, segments: prev.segments.map((y) => (y.id === x.id ? x : y)) }
+                    : prev,
+                )
+              }
+              pick={(w, i) => {
+                setWordDraft(w);
+                setSelectedWordSourceIndex(i);
+                document.querySelector(".vocabulary-panel")?.scrollIntoView({ block: "center" });
+              }}
+            />
+          )}
           <PlaybackSpeedInput playbackSpeed={playbackSpeed} onChange={setPlaybackSpeedInStore} />
 
           <ErrorBoundary>
@@ -648,12 +698,15 @@ export function PracticeClient({ videoId, trackId }: PracticeClientProps): JSX.E
         // Right panel: sentence list only
         <section className="card main-practice">
           <ErrorBoundary>
+            <small>Đỏ · chưa lưu　 Vàng · đang học　 Xanh · đã nhớ</small>
             <SegmentNavigator
+              levels={levels}
+              lang={session.track.languageCode}
               segments={segments}
               currentIndex={currentIndex}
               onSelectSegment={actions.selectSegment}
               recordingReadySet={recordingReadySet}
-              transcriptHidden={transcriptHidden}
+              transcriptHidden={transcriptHidden || exercise !== "Shadowing"}
               onToggleTranscriptHidden={toggleTranscriptHidden}
               freeMode={repeatFlow === "free"}
               freeRange={freeRange}
