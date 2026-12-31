@@ -56,6 +56,17 @@ for (const n of [192, 512]) {
     base64: true,
   };
 }
+if (process.argv.includes("--pages")) {
+  await mkdir("docs/icons", { recursive: true });
+  for (const [path, a] of Object.entries(assets)) {
+    let body = a.base64 ? Buffer.from(a.body, "base64") : a.body;
+    if (path === "/") body = body.replaceAll('="/', '="./');
+    if (path === "/manifest.webmanifest") body = body.replaceAll('":"/', '":"./');
+    await writeFile("docs" + (path === "/" ? "/index.html" : path), body);
+  }
+  await writeFile("docs/.nojekyll", "");
+  process.exit(0);
+}
 await mkdir("dist/server", { recursive: true });
 await build({
   entryPoints: ["hosting/worker.ts"],

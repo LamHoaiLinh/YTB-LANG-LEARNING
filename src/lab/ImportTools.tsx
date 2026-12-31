@@ -25,7 +25,24 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
       M("Dán link video YouTube trước.");
       return;
     }
-    const { segments } = parseTranscriptPayload(caption);
+    let { segments } = parseTranscriptPayload(caption);
+    if (!segments.length) {
+      const cues = [
+        ...caption
+          .replace(/\r/g, "")
+          .matchAll(
+            /^(\d{1,3}:\d{2}(?::\d{2})?)[ \t]*(?:\n|[ \t])([\s\S]*?)(?=^\d{1,3}:\d{2}(?::\d{2})?(?:\s|$)|(?![\s\S]))/gm,
+          ),
+      ]
+        .map((m) => ({
+          startMs: 1000 * m[1].split(":").reduce((a, b) => 60 * a + Number(b), 0),
+          text: m[2].trim(),
+        }))
+        .filter((x) => x.text);
+      segments = cues
+        .map((x, index) => ({ ...x, index, endMs: cues[index + 1]?.startMs ?? x.startMs + 4000 }))
+        .filter((x) => x.endMs > x.startMs);
+    }
     if (!segments.length) {
       M("Không tìm thấy dòng phụ đề có thời gian hợp lệ.");
       return;
@@ -128,7 +145,11 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
   }
   return (
     <div className="lab">
-      <details>
+      <details
+        hidden={
+          typeof location !== "undefined" && location.pathname.startsWith("/YTB-LANG-LEARNING/")
+        }
+      >
         <summary>Khóa học từ playlist · {courses.length}</summary>
         <input placeholder="Tên khóa học" value={name} onChange={(e) => N(e.target.value)} />
         <button disabled={busy} onClick={() => void run(true)}>
@@ -154,7 +175,11 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
           </details>
         ))}
       </details>
-      <details>
+      <details
+        hidden={
+          typeof location !== "undefined" && location.pathname.startsWith("/YTB-LANG-LEARNING/")
+        }
+      >
         <summary>Video không có CC · Whisper</summary>
         <p>Chạy trên máy cá nhân. Chỉ sử dụng với video bạn có quyền tải và xử lý.</p>
         <button disabled={busy} onClick={() => void run(false)}>
@@ -162,7 +187,7 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
         </button>
       </details>
       <details>
-        <summary>Nhập phụ đề SRT / VTT</summary>
+        <summary>Nhập phụ đề · Bản chép lời YouTube / SRT / VTT</summary>
         <p>Dùng khi video không lấy được CC, hoặc khi bạn có phụ đề đã tạo trên máy khác.</p>
         <input
           placeholder="Tên bài (không bắt buộc)"
@@ -205,7 +230,7 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
         />
         <textarea
           rows={4}
-          placeholder="Hoặc dán nội dung SRT / VTT có mốc thời gian"
+          placeholder="Dán bản chép lời YouTube có mốc thời gian hoặc SRT / VTT"
           value={caption}
           onChange={(e) => setCaption(e.target.value)}
         />

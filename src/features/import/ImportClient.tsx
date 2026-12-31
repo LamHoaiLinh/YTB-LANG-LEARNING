@@ -551,57 +551,70 @@ export function ImportClient(): JSX.Element {
           setSelectedTrackToken("");
         }}
       />
-      <div className="proxy-row">
-        <label className="proxy-toggle">
-          <input
-            type="checkbox"
-            checked={useProxy}
-            onChange={(event) => {
-              setUseProxy(event.target.checked);
-              setProxyStatus(null);
-            }}
-          />
-          <span>{t("useProxy")}</span>
-        </label>
+      {typeof location !== "undefined" && location.pathname.startsWith("/YTB-LANG-LEARNING/") ? (
+        <p>
+          Dán link rồi mở Nhập phụ đề để dùng bản chép lời YouTube, SRT hoặc VTT. Bạn cũng có thể
+          nhập JSON bên dưới.
+        </p>
+      ) : (
+        <>
+          <div className="proxy-row">
+            <label className="proxy-toggle">
+              <input
+                type="checkbox"
+                checked={useProxy}
+                onChange={(event) => {
+                  setUseProxy(event.target.checked);
+                  setProxyStatus(null);
+                }}
+              />
+              <span>{t("useProxy")}</span>
+            </label>
 
-        {useProxy ? (
-          <>
-            <button
-              className="btn-link"
-              type="button"
-              onClick={onTestProxy}
-              disabled={proxyChecking}
-            >
-              {proxyChecking ? t("testing") : t("testConnection")}
-            </button>
-            {proxyStatus ? (
-              <span className="proxy-check">
-                <span className={`proxy-check-dot ${proxyStatus.status}`} />
-                <span className="proxy-check-text">
-                  {proxyStatus.status === "ok"
-                    ? t("proxyOperational", { latencyMs: proxyStatus.latencyMs ?? 0 })
-                    : (proxyStatus.error ?? proxyStatus.status)}
-                </span>
-              </span>
+            {useProxy ? (
+              <>
+                <button
+                  className="btn-link"
+                  type="button"
+                  onClick={onTestProxy}
+                  disabled={proxyChecking}
+                >
+                  {proxyChecking ? t("testing") : t("testConnection")}
+                </button>
+                {proxyStatus ? (
+                  <span className="proxy-check">
+                    <span className={`proxy-check-dot ${proxyStatus.status}`} />
+                    <span className="proxy-check-text">
+                      {proxyStatus.status === "ok"
+                        ? t("proxyOperational", { latencyMs: proxyStatus.latencyMs ?? 0 })
+                        : (proxyStatus.error ?? proxyStatus.status)}
+                    </span>
+                  </span>
+                ) : null}
+              </>
             ) : null}
-          </>
-        ) : null}
-      </div>
+          </div>
 
-      <div className="actions-row">
-        <button
-          className="btn primary"
-          type="button"
-          onClick={onFetchTracks}
-          disabled={isFetching || isImporting}
-        >
-          {isFetching ? t("fetching") : t("fetchTracks")}
-        </button>
-        <button className="btn secondary" type="button" onClick={onImport} disabled={!canImport}>
-          {isImporting ? t("importing") : t("importAndStart")}
-        </button>
-      </div>
-
+          <div className="actions-row">
+            <button
+              className="btn primary"
+              type="button"
+              onClick={onFetchTracks}
+              disabled={isFetching || isImporting}
+            >
+              {isFetching ? t("fetching") : t("fetchTracks")}
+            </button>
+            <button
+              className="btn secondary"
+              type="button"
+              onClick={onImport}
+              disabled={!canImport}
+            >
+              {isImporting ? t("importing") : t("importAndStart")}
+            </button>
+          </div>
+        </>
+      )}
       {fetchResult ? (
         <>
           <h3>{t("availableTracks")}</h3>

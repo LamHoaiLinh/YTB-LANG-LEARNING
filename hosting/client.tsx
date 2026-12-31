@@ -1,3 +1,4 @@
+import { page } from "./navigation";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { IntlProvider } from "use-intl";
@@ -6,17 +7,23 @@ import { HistoryClient } from "../src/features/history/HistoryClient";
 import { ImportClient } from "../src/features/import/ImportClient";
 import { PracticeClient } from "../src/features/practice/PracticeClient";
 import Review from "../app/[locale]/review/page";
-import { SyncControl } from "../src/sync/SyncControl";
+import { SyncControl } from "../src/sync/Manual";
 import "../app/globals.css";
 function App() {
-  const path = location.pathname.split("/").filter(Boolean);
+  const path = (
+    location.pathname.startsWith("/YTB-LANG-LEARNING/")
+      ? new URLSearchParams(location.search).get("page") || "/"
+      : location.pathname
+  )
+    .split("/")
+    .filter(Boolean);
   if (["en", "zh-Hans", "zh-Hant", "ja", "ru", "vi"].includes(path[0])) path.shift();
   const route = path[0] || "dashboard";
   return (
     <IntlProvider locale="en" messages={messages} timeZone="Asia/Ho_Chi_Minh">
       <div className="app-bg">
         <header className="lhl-header">
-          <a className="lhl-brand" href="/">
+          <a className="lhl-brand" href={page("/")}>
             LHL <span>Language Learning</span>
           </a>
           <nav aria-label="Điều hướng">
@@ -28,7 +35,7 @@ function App() {
                 ["/guide", "Hướng dẫn"],
               ] as const
             ).map(([url, label]) => (
-              <a className={url === "/" + route ? "active" : ""} key={url} href={url}>
+              <a className={url === "/" + route ? "active" : ""} key={url} href={page(url)}>
                 {label}
               </a>
             ))}
@@ -53,9 +60,7 @@ function App() {
                 <li>Chọn câu và tốc độ, chỉnh vòng lặp, khoảng nghỉ và mốc thời gian.</li>
                 <li>Tra nghĩa, lưu từ hoặc cụm từ, luyện nghe và làm bài tập.</li>
                 <li>Ôn tập chung theo lịch SRS.</li>
-                <li>
-                  Chọn Đồng bộ, tạo mã rồi nhập mã ở máy khác đang đăng nhập cùng tài khoản ChatGPT.
-                </li>
+                <li>Chọn Đồng bộ, tạo mã rồi nhập mã ở máy nhận và nhấn Nhận.</li>
               </ol>
               <p>
                 Máy chủ web không chạy Whisper hoặc Ollama cục bộ. Có thể tạo phụ đề trên máy cá
@@ -70,7 +75,7 @@ function App() {
             <>
               <div className="lhl-start">
                 <h1>Thư viện học</h1>
-                <a className="btn primary" href="/import">
+                <a className="btn primary" href={page("/import")}>
                   + Thêm video
                 </a>
               </div>

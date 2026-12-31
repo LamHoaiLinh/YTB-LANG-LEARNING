@@ -1,3 +1,9 @@
+export const page = (s: string) =>
+  location.pathname.startsWith("/YTB-LANG-LEARNING/") && s.startsWith("/")
+    ? "./?page=" +
+      encodeURIComponent(s.split("?")[0]) +
+      (s.includes("?") ? "&" + s.slice(s.indexOf("?") + 1) : "")
+    : s;
 import { useMemo, type AnchorHTMLAttributes } from "react";
 const urlOf = (href: string | { pathname: string; query?: Record<string, string> }) =>
   typeof href === "string"
@@ -13,7 +19,7 @@ export function Link({
 }) {
   const { locale: _, ...props } = rest;
   return (
-    <a {...props} href={urlOf(href)}>
+    <a {...props} href={page(urlOf(href))}>
       {children}
     </a>
   );
@@ -21,8 +27,8 @@ export function Link({
 export function useRouter() {
   return useMemo(
     () => ({
-      push: (href: string) => location.assign(href),
-      replace: (href: string) => location.replace(href),
+      push: (href: string) => location.assign(page(href)),
+      replace: (href: string) => location.replace(page(href)),
       back: () => history.back(),
     }),
     [],
