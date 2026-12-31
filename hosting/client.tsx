@@ -3,13 +3,15 @@ import { page } from "./navigation";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { IntlProvider } from "use-intl";
-import messages from "../messages/en.json";
+import messages from "./vi.json";
 import { HistoryClient } from "../src/features/history/HistoryClient";
 import { ImportClient } from "../src/features/import/ImportClient";
 import { PracticeClient } from "../src/features/practice/PracticeClient";
 import Review from "../app/[locale]/review/page";
 import { SyncControl } from "../src/sync/Manual";
 import "../app/globals.css";
+import { Library, lang, names } from "./Library";
+import "./fresh.css";
 function App() {
   const path = (
     location.pathname.startsWith("/YTB-LANG-LEARNING/")
@@ -25,24 +27,56 @@ function App() {
       <div className="app-bg">
         <header className="lhl-header">
           <a className="lhl-brand" href={page("/")}>
-            LHL <span>Language Learning</span>
+            <b>▶</b> LHL <span>Learning</span>
           </a>
+          <select
+            aria-label="Ngôn ngữ học"
+            value={lang}
+            onChange={(e) => {
+              localStorage.setItem("lhl-lang", e.target.value);
+              location.href = page("/");
+            }}
+          >
+            {Object.entries(names).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </select>
+          <SyncControl />
           <nav aria-label="Điều hướng">
             {(
               [
                 ["/dashboard", "Thư viện"],
-                ["/import", "Thêm video"],
+                ["/dashboard?mine=1", "Đã lưu"],
                 ["/review", "Ôn tập SRS"],
                 ["/guide", "Hướng dẫn"],
               ] as const
             ).map(([url, label]) => (
-              <a className={url === "/" + route ? "active" : ""} key={url} href={page(url)}>
+              <a
+                className={
+                  (location.search.includes("mine=1") ? url.includes("mine") : url === "/" + route)
+                    ? "active"
+                    : ""
+                }
+                key={url}
+                href={page(url)}
+              >
+                <i>
+                  {url.includes("mine")
+                    ? "▤"
+                    : url.includes("review")
+                      ? "↻"
+                      : url.includes("guide")
+                        ? "ⓘ"
+                        : "▦"}
+                </i>
                 {label}
               </a>
             ))}
           </nav>
         </header>
-        <SyncControl />
+
         <main className="page-wrap" id="main-content">
           {route === "practice" && path[1] && path[2] ? (
             <PracticeClient
@@ -78,15 +112,7 @@ function App() {
               </p>
             </section>
           ) : (
-            <>
-              <div className="lhl-start">
-                <h1>Thư viện học</h1>
-                <a className="btn primary" href={page("/import")}>
-                  + Thêm video
-                </a>
-              </div>
-              <HistoryClient />
-            </>
+            <Library />
           )}
         </main>
       </div>

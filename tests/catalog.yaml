@@ -2144,3 +2144,12 @@ tests:
     reason: Ensures pending captions only reach the intended app.
     lastReviewedOn: 2026-12-31
     reviewBy: 2027-06-30
+
+  - file: tests/library/catalog.test.ts
+    name: Library offers sixty unique graded videos with practice
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Checks the three lesson catalogs.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30

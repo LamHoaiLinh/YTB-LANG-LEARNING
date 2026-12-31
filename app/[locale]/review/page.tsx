@@ -22,7 +22,11 @@ export default function Review() {
   useEffect(() => {
     const refresh = () =>
       void Promise.all([db.vocabulary.toArray(), db.tracks.toArray()]).then(([v, t]) => {
-        set(v);
+        const lang = localStorage.getItem("lhl-lang") || "en";
+        const ids = new Set(
+          t.filter((x) => x.languageCode.toLowerCase().split("-")[0] === lang).map((x) => x.id),
+        );
+        set(lang === "all" ? v : v.filter((x) => ids.has(x.trackId)));
         L(Object.fromEntries(t.map((x) => [x.id, x.languageCode])));
         tick(Date.now());
       });

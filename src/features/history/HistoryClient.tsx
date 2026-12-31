@@ -1,5 +1,6 @@
 "use client";
 
+import { db as libraryDB } from "@/features/storage/db";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { VideoThumbnail } from "@/components/VideoThumbnail";
@@ -74,9 +75,24 @@ export function HistoryClient(): JSX.Element {
         listVocabularyWords(),
         listStudySessions(),
       ]);
-      setItems(nextHistory);
-      setVocabularyItems(nextVocabulary);
-      setStudySessions(nextStudySessions);
+      const lang = localStorage.getItem("lhl-lang") || "en";
+      const tracks = await libraryDB.tracks.toArray();
+      const allowed = new Set(
+        tracks
+          .filter((t) => lang === "all" || t.languageCode.toLowerCase().split("-")[0] === lang)
+          .map((t) => t.id),
+      );
+      setItems(
+        nextHistory.flatMap((item) => {
+          if (lang === "all" || allowed.has(item.activeTrack?.id || "")) return [item];
+          const activeTrack = tracks.find((t) => t.videoId === item.video.id && allowed.has(t.id));
+          return activeTrack
+            ? [{ ...item, activeTrack, progress: undefined, segmentCount: 0 }]
+            : [];
+        }),
+      );
+      setVocabularyItems(nextVocabulary.filter((v) => allowed.has(v.trackId)));
+      setStudySessions(nextStudySessions.filter((v) => allowed.has(v.trackId)));
 
       if (navigator.storage?.estimate) {
         const estimate = await navigator.storage.estimate();
@@ -220,6 +236,18 @@ export function HistoryClient(): JSX.Element {
 
               <div className="video-card-actions">
                 <button
+                  className="btn secondary"
+                  onClick={async () => {
+                    const title = prompt("Tên bài", item.video.title)?.trim();
+                    if (title) {
+                      await libraryDB.videos.update(item.video.id, { title });
+                      await refresh();
+                    }
+                  }}
+                >
+                  Sửa tên
+                </button>
+                <button
                   className="btn primary"
                   type="button"
                   disabled={!item.activeTrack}
@@ -362,6 +390,21 @@ export function HistoryClient(): JSX.Element {
                     ) : null}
                   </div>
                   <div className="vocabulary-card-actions">
+                    <button
+                      className="btn secondary"
+                      onClick={async () => {
+                        const meaning = prompt("Nghĩa tiếng Việt", item.meaning)?.trim();
+                        if (meaning) {
+                          await libraryDB.vocabulary.update(item.id, {
+                            meaning,
+                            updatedAt: Date.now(),
+                          });
+                          await refresh();
+                        }
+                      }}
+                    >
+                      Sửa nghĩa
+                    </button>
                     <button
                       type="button"
                       className="text-btn"

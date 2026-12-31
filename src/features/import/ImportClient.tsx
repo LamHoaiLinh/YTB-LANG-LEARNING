@@ -257,7 +257,10 @@ export function ImportClient(): JSX.Element {
   const [isImporting, setIsImporting] = useState(false);
   const [error, setError] = useState<ErrorDisplay | undefined>();
   const [useProxy, setUseProxy] = useState(!isPages());
-  const [preferredLanguage, setPreferredLanguage] = useState(locale);
+  const [preferredLanguage, setPreferredLanguage] = useState(() => {
+    const l = typeof window !== "undefined" && localStorage.getItem("lhl-lang");
+    return l && l !== "all" ? l : locale;
+  });
   const autoAvailable = !isPages() || hasPublicBackend();
   const [proxyStatus, setProxyStatus] = useState<ProxyHealthResponse | null>(null);
   const [proxyChecking, setProxyChecking] = useState(false);
@@ -379,7 +382,14 @@ export function ImportClient(): JSX.Element {
       setFetchResult(data);
       const selected = data.defaultTrackToken || data.tracks[0]?.token || "";
       setSelectedTrackToken(selected);
-      if (auto && selected) await onImport(data, selected);
+      if (auto && selected) {
+        const matching = data.tracks.find(track => track.languageCode.toLowerCase().split("-")[0] === preferredLanguage.split("-")[0]);
+        if (matching) await onImport(data, matching.token);
+        else {
+          setSelectedTrackToken("");
+          setError({message: "Chưa tìm thấy phụ đề đúng ngôn ngữ. Bạn có thể chọn bản khác bên dưới."});
+        }
+      }
     } catch (requestError) {
       setError(normalizeApiError(requestError));
     } finally {
@@ -470,6 +480,16 @@ export function ImportClient(): JSX.Element {
     }
   };
 
+  const started = useRef(false);
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get("lesson");
+    if (!started.current && id && /^[a-zA-Z0-9_-]{11}$/.test(id)) {
+      started.current = true;
+      const url = "https://www.youtube.com/watch?v=" + id;
+      setYoutubeUrl(url);
+      if (autoAvailable) void onFetchTracks(url, true);
+    }
+  }, []);
   useEffect(() => {
     const onExtensionImportMessage = (event: MessageEvent<unknown>) => {
       if (event.source !== window || extensionImportInFlightRef.current) {
