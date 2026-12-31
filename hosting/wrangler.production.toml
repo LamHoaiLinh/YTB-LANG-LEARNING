@@ -1,6 +1,8 @@
 name = "lhl-ytb-api"
 main = "../dist/server/public.js"
 compatibility_date = "2025-11-01"
+workers_dev = true
+preview_urls = false
 [vars]
 APP_ORIGIN = "https://lamhoailinh.github.io"
 [[d1_databases]]
