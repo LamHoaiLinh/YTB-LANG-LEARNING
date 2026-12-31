@@ -387,3 +387,108 @@ html body,
     display: none;
   }
 }
+@media (max-width: 980px) {
+  .lhl-header nav {
+    transition: transform 0.22s;
+    transform: translateY(115%);
+  }
+  .lhl-header nav.awake,
+  .lhl-header nav:focus-visible,
+  .lhl-header nav:has(a:focus-visible) {
+    transform: none;
+  }
+}
+@media (max-width: 768px) and (orientation: portrait) {
+  .app-bg:has(.resizable-split) {
+    padding: 4px;
+  }
+  .app-bg .resizable-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    height: 82dvh;
+    min-height: 0;
+    gap: 5px;
+  }
+  .resizable-split .main-practice {
+    padding: 6px;
+    gap: 8px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+  }
+  .resizable-split .main-practice > * {
+    flex-shrink: 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .resizable-split .practice-head h2 {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .resizable-split .youtube-shell-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    order: -1;
+    height: clamp(132px, 23dvh, 220px);
+    min-height: 0;
+  }
+  .resizable-split .youtube-shell-wrap > * {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0;
+  }
+  .resizable-split .main-practice .segment-card {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+  .resizable-split .segment-list {
+    overflow-y: auto;
+    flex: 1;
+  }
+  .resizable-split :is(.segment-header, .segment-header-right, .controls, .progress-row) {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .resizable-split .segment-item {
+    display: block;
+    padding: 6px;
+    flex-shrink: 0;
+  }
+  .resizable-split .segment-text {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .resizable-split :is(button, input, select, textarea) {
+    max-width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .resizable-split button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .resizable-split .lab {
+    overflow-wrap: anywhere;
+  }
+}
+.prepare {
+  margin: 12px 0;
+  color: #47588b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.prepare summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.prepare button {
+  background: #394fcc;
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+}

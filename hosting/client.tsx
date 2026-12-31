@@ -1,3 +1,4 @@
+import { Unlock } from "./Unlock";
 import { loadBackend, hasPublicBackend } from "../src/lib/backend";
 import { page } from "./navigation";
 import React from "react";
@@ -13,6 +14,24 @@ import "../app/globals.css";
 import { Library, lang, names } from "./Library";
 import "./fresh.css";
 function App() {
+  React.useEffect(() => {
+    const nav = document.querySelector(".lhl-header nav");
+    let timer = 0;
+    function wake() {
+      nav?.classList.add("awake");
+      clearTimeout(timer);
+      timer = window.setTimeout(() => nav?.classList.remove("awake"), 2200);
+    }
+    wake();
+    for (const event of ["scroll", "wheel", "touchmove"])
+      window.addEventListener(event, wake, { capture: true, passive: true });
+    return () => {
+      clearTimeout(timer);
+      for (const event of ["scroll", "wheel", "touchmove"])
+        window.removeEventListener(event, wake, true);
+    };
+  }, []);
+
   const path = (
     location.pathname.startsWith("/YTB-LANG-LEARNING/")
       ? new URLSearchParams(location.search).get("page") || "/"
@@ -119,4 +138,8 @@ function App() {
     </IntlProvider>
   );
 }
-void loadBackend().finally(() => createRoot(document.getElementById("root")!).render(<App />));
+void loadBackend().finally(() =>
+  createRoot(document.getElementById("root")!).render(
+    location.hash.startsWith("#lessons=") ? <Unlock /> : <App />,
+  ),
+);

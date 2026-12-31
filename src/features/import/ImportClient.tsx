@@ -1,4 +1,6 @@
 "use client";
+import { db } from "@/features/storage/db";
+import { matchesLanguage, preferredTracks } from "@/lab/lesson";
 import { ImportTools } from "@/lab/ImportTools";
 import { hasPublicBackend, isPages } from "@/lib/backend";
 import { parseStrictYouTubeVideoId } from "@/server/youtube/url";
@@ -373,21 +375,36 @@ export function ImportClient(): JSX.Element {
     setIsFetching(true);
 
     try {
-      const data = await fetchTranscriptTracks({
-        url: source.trim(),
-        preferredLanguage,
-        useProxy,
-      });
+      const fetchTracks = () =>
+        fetchTranscriptTracks({
+          url: source.trim(),
+          preferredLanguage,
+          useProxy,
+        });
 
+      const data = await fetchTracks().catch(async (e) => {
+        if (!auto || !(e instanceof ApiError) || e.errorCode !== "NO_CAPTION_TRACKS") throw e;
+        await new Promise((r) => setTimeout(r, 900));
+        return fetchTracks();
+      });
+      if (
+        source.trim() !== data.videoId &&
+        parseStrictYouTubeVideoId(source.trim()) !== data.videoId
+      )
+        throw Error("Sai video");
       setFetchResult(data);
       const selected = data.defaultTrackToken || data.tracks[0]?.token || "";
       setSelectedTrackToken(selected);
       if (auto && selected) {
-        const matching = data.tracks.find(track => track.languageCode.toLowerCase().split("-")[0] === preferredLanguage.split("-")[0]);
+        const matching = data.tracks.find((track) =>
+          matchesLanguage(track.languageCode, preferredLanguage),
+        );
         if (matching) await onImport(data, matching.token);
         else {
           setSelectedTrackToken("");
-          setError({message: "Chưa tìm thấy phụ đề đúng ngôn ngữ. Bạn có thể chọn bản khác bên dưới."});
+          setError({
+            message: "Chưa tìm thấy phụ đề đúng ngôn ngữ. Bạn có thể chọn bản khác bên dưới.",
+          });
         }
       }
     } catch (requestError) {
@@ -410,6 +427,12 @@ export function ImportClient(): JSX.Element {
       const trackTokensToTry = [
         token,
         ...metadata.tracks
+          .filter((track) =>
+            matchesLanguage(
+              track.languageCode,
+              metadata.tracks.find((t) => t.token === token)?.languageCode || "",
+            ),
+          )
           .map((track) => track.token)
           .filter((candidateToken) => candidateToken !== token),
       ];
@@ -487,7 +510,24 @@ export function ImportClient(): JSX.Element {
       started.current = true;
       const url = "https://www.youtube.com/watch?v=" + id;
       setYoutubeUrl(url);
-      if (autoAvailable) void onFetchTracks(url, true);
+      void (async () => {
+        const tracks = await db.tracks
+          .where("videoId")
+          .equals(id)
+          .reverse()
+          .sortBy("createdAt")
+          .catch(() => []);
+        for (const t of tracks) {
+          if (
+            matchesLanguage(t.languageCode, preferredLanguage) &&
+            (await db.segments.where("trackId").equals(t.id).first())
+          ) {
+            router.replace("/practice/" + id + "/" + encodeURIComponent(t.id));
+            return;
+          }
+        }
+        if (autoAvailable) await onFetchTracks(url, true);
+      })();
     }
   }, []);
   useEffect(() => {
@@ -605,6 +645,8 @@ export function ImportClient(): JSX.Element {
       </label>
 
       <ImportTools
+        preferred={preferredLanguage}
+        failed={!!error}
         url={youtubeUrl}
         choose={(v) => {
           setYoutubeUrl(v);

@@ -1,3 +1,4 @@
+import { Prepare } from "./Prepare";
 import React, { useState } from "react";
 import { catalog } from "./catalog";
 import { page } from "./navigation";
@@ -39,6 +40,9 @@ export function Library() {
   const watch = (id: string) => "https://www.youtube.com/watch?v=" + id;
   return (
     <div className="shelf">
+      {new URLSearchParams(location.search).get("ready") === "60" && (
+        <p role="status">Đã có 60 bài trên máy. Chọn ngôn ngữ rồi nhấn vào ảnh để học.</p>
+      )}
       <div className="shelfTop">
         <h1>Thư viện học</h1>
         <a href={page("/import")}>＋ Thêm video</a>
@@ -49,7 +53,10 @@ export function Library() {
             Khám phá
           </button>
         )}
-        <button className={mine ? "on" : ""} onClick={() => location.assign(page("/dashboard?mine=1"))}>
+        <button
+          className={mine ? "on" : ""}
+          onClick={() => location.assign(page("/dashboard?mine=1"))}
+        >
           Bài của tôi
         </button>
       </div>
@@ -57,6 +64,7 @@ export function Library() {
         <HistoryClient />
       ) : (
         <>
+          <Prepare />
           <div className="tools">
             <input
               type="search"
@@ -78,7 +86,9 @@ export function Library() {
                 <a href={page("/import?lesson=" + id)}>
                   <div className="cover">
                     <img
-                      onError={(e) => { e.currentTarget.style.display = "none" }}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
                       loading={i < 4 ? "eager" : "lazy"}
                       src={"https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"}
                       alt=""

@@ -2153,3 +2153,35 @@ tests:
     reason: Checks the three lesson catalogs.
     lastReviewedOn: 2026-12-31
     reviewBy: 2027-06-30
+  - file: tests/library/catalog.test.ts
+    name: Match regional captions and generate timed lesson prompts
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Checks the three lesson catalogs.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
+  - file: tests/library/catalog.test.ts
+    name: Reject empty or invalid cached captions
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Checks the three lesson catalogs.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
+  - file: tests/library/catalog.test.ts
+    name: Prefer simplified Chinese captions over generic romanization
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Checks the three lesson catalogs.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
+  - file: tests/library/catalog.test.ts
+    name: Validate private library before installing
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Checks the three lesson catalogs.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30

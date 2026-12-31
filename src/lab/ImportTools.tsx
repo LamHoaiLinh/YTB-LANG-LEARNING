@@ -1,4 +1,5 @@
 "use client";
+import { lessonPrompt } from "./lesson";
 import { apiUrl, hasPublicBackend, isPages } from "@/lib/backend";
 import { useEffect, useState } from "react";
 import { parseStrictYouTubeVideoId } from "@/server/youtube/url";
@@ -10,7 +11,17 @@ import { mapSegments } from "@/features/storage/repository";
 import { parseTranscriptPayload } from "@/server/youtube/segments";
 import type { SegmentDTO } from "@/types/api";
 type Course = { name: string; key: string; lessons: { title: string; id: string }[] };
-export function ImportTools({ url, choose }: { url: string; choose: (v: string) => void }) {
+export function ImportTools({
+  url,
+  choose,
+  preferred = "en",
+  failed = false,
+}: {
+  preferred?: string;
+  failed?: boolean;
+  url: string;
+  choose: (v: string) => void;
+}) {
   const [courses, set] = useState<Course[]>([]),
     [name, N] = useState(""),
     [msg, M] = useState(""),
@@ -20,6 +31,11 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
     [lang, setLang] = useState("en"),
     [title, setTitle] = useState(""),
     [whisper, setWhisper] = useState(false);
+  useEffect(() => setLang(preferred === "auto" ? "en" : preferred), [preferred]);
+  const [opened, open] = useState(false);
+  useEffect(() => {
+    if (failed) open(true);
+  }, [failed]);
   async function importCaption() {
     const id = parseStrictYouTubeVideoId(url);
     if (!id) {
@@ -185,7 +201,22 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
           Tạo phụ đề bằng Whisper
         </button>
       </details>
-      <details>
+      <button
+        type="button"
+        onClick={async () => {
+          open(true);
+          const prompt = lessonPrompt(url, lang);
+          try {
+            await navigator.clipboard.writeText(prompt);
+            M("Đã sao chép. Gửi kèm video cho AI rồi chọn tệp SRT bên trên.");
+          } catch {
+            window.prompt("Sao chép prompt", prompt);
+          }
+        }}
+      >
+        Sao chép prompt AI tạo phụ đề
+      </button>
+      <details open={opened} onToggle={(e) => open(e.currentTarget.open)}>
         <summary>Nhập phụ đề · Bản chép lời YouTube / SRT / VTT</summary>
         <p>Dùng khi video không lấy được CC, hoặc khi bạn có phụ đề đã tạo trên máy khác.</p>
         <input
