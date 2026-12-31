@@ -1,0 +1,6 @@
+# LHL hosted application
+The Cloudflare-compatible Worker bundles the existing React learning components and transcript API into one artifact. The original Next.js app remains available for local use; Python Whisper and Ollama are local-only.
+
+Build with `npm ci` and `node hosting/build.mjs`. The worker is `dist/server/index.js`. Bind a D1 database as `DB`, apply `drizzle/0000_sync.sql`, and set a strong secret `TRACK_TOKEN_SECRET`. The authenticated hosting proxy must supply an unforgeable `oai-authenticated-user-id` request header and prevent clients from setting or overriding it; do not expose the worker outside that trusted proxy. Optional `YOUTUBE_API_KEY` enables playlist import.
+
+Pairing codes are scoped to an account, one-time, expire after ten minutes, and are rate-limited. A browser remembers its group. Synchronization uses versioned individual records and tombstones, rather than replacing the entire library; it syncs every 20 seconds while visible and on focus/reconnect. First join merges unrelated records; remote wins an existing overlapping record. Recordings remain on the originating device. If caption retrieval is rejected by YouTube, import SRT/VTT using the video link. No API keys or private Site IDs are committed.

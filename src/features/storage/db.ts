@@ -9,6 +9,8 @@ import type {
   TrackRecord,
   VocabularyRecord,
   VideoRecord,
+  CourseRecord,
+  SyncMetaRecord,
 } from "@/types/models";
 
 /**
@@ -50,7 +52,8 @@ const V5_STORES = {
   studySessions: "id, trackId, videoId, endedAt, dayKey, [videoId+endedAt]",
 };
 
-const LATEST_STORES = V5_STORES;
+const V6_STORES = { ...V5_STORES, courses: "key", syncMeta: "id,group" };
+const LATEST_STORES = V6_STORES;
 
 class ShadowingDB extends Dexie {
   videos!: Table<VideoRecord, string>;
@@ -63,13 +66,16 @@ class ShadowingDB extends Dexie {
   studySessions!: Table<StudySessionRecord, string>;
   vocabulary!: Table<VocabularyRecord, string>;
 
+  courses!: Table<CourseRecord, string>;
+  syncMeta!: Table<SyncMetaRecord, string>;
   constructor() {
     super("shadowing-next-db");
     this.version(1).stores(V1_STORES);
     this.version(2).stores(V2_STORES);
     this.version(3).stores(V3_STORES);
     this.version(4).stores(V4_STORES);
-    this.version(5).stores(LATEST_STORES);
+    this.version(5).stores(V5_STORES);
+    this.version(6).stores(LATEST_STORES);
   }
 }
 

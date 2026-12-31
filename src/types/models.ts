@@ -102,3 +102,12 @@ export type HistoryItem = {
   recordingCount: number;
   recordingSizeBytes: number;
 };
+
+export type CourseRecord = { key: string; name: string; lessons: { title: string; id: string }[] };
+export type SyncMetaRecord = {
+  id: string;
+  group: string;
+  table: import("@/sync/core").TableName;
+  rowId: string;
+  hash: string;
+};

@@ -2108,3 +2108,22 @@ kbd {
 .lab p {
   white-space: pre-line;
 }
+.sync-widget{max-width:1200px;margin:0 auto;padding:8px 20px;position:relative}
+.sync-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.sync-status{font-size:13px;color:var(--text-secondary)}
+.sync-panel{width:min(100%,460px);margin:8px 0 0 auto;display:grid;gap:10px}
+.sync-panel h3,.sync-panel p{margin:0}
+.sync-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sync-actions input{min-width:0;flex:1;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--line);background:var(--bg-surface);color:var(--text);font:inherit;border-radius:10px;padding:10px}
+.sync-code{background:var(--bg-elevated);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sync-code strong{font-size:28px;letter-spacing:4px;font-variant-numeric:tabular-nums}
+.sync-code small{flex-basis:100%}
+
+.lhl-header{display:flex;gap:1.1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;max-width:1200px;margin:auto;padding:16px 20px}
+.lhl-brand{font-weight:800;font-size:1.22rem;white-space:nowrap;color:inherit;text-decoration:none}
+.lhl-brand span{font-weight:600;opacity:.8}
+.lhl-header nav{display:flex;flex-wrap:wrap;gap:.35rem}
+.lhl-header nav a{padding:.5rem .75rem;border-radius:8px;color:inherit;text-decoration:none;font-size:.92rem}
+.lhl-header nav a.active{background:#dbeafe;color:#1d4ed8;font-weight:700}
+.lhl-start{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.lhl-start h1{font-size:1.5rem;margin:0}

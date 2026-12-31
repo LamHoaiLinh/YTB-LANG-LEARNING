@@ -93,6 +93,9 @@ export function HistoryClient(): JSX.Element {
 
   useEffect(() => {
     void refresh();
+    const update = () => void refresh();
+    window.addEventListener("lhl-sync-complete", update);
+    return () => window.removeEventListener("lhl-sync-complete", update);
   }, [refresh]);
 
   const handleDelete = async (videoId: string, title: string) => {

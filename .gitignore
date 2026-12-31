@@ -25,3 +25,8 @@ public/workbox-*.js
 public/workbox-*.js.map
 public/swe-worker-*.js
 public/swe-worker-*.js.map
+
+# Hosted build output and local hosting configuration
+dist/
+.openai/
+__pycache__/

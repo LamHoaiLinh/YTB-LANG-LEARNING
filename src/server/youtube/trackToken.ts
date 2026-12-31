@@ -22,12 +22,18 @@ type TrackTokenPayload = {
 type UnsignedPayload = Omit<TrackTokenPayload, "issuedAt" | "expiresAt">;
 
 function encodePayload(payload: TrackTokenPayload): string {
-  return Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
+  return Buffer.from(JSON.stringify(payload), "utf8")
+    .toString("base64")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/, "");
 }
 
 function decodePayload(encoded: string): TrackTokenPayload {
   try {
-    const raw = Buffer.from(encoded, "base64url").toString("utf8");
+    const raw = Buffer.from(encoded.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString(
+      "utf8",
+    );
     const parsed = JSON.parse(raw) as Partial<TrackTokenPayload>;
 
     if (

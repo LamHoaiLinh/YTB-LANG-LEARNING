@@ -1,3 +1,4 @@
+import { SyncControl } from "@/sync/SyncControl";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -122,6 +123,7 @@ export default async function LocaleLayout({
           {tLayout("skipToContent")}
         </a>
         <AppHeader />
+        <SyncControl />
         <main id="main-content" tabIndex={-1} className="page-wrap">
           <Link href="/review" className="text-btn">
             Ôn tập chung · SRS

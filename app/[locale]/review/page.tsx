@@ -20,13 +20,19 @@ export default function Review() {
     [mode, M] = useState(0),
     [now, tick] = useState(0);
   useEffect(() => {
-    void Promise.all([db.vocabulary.toArray(), db.tracks.toArray()]).then(([v, t]) => {
-      set(v);
-      L(Object.fromEntries(t.map((x) => [x.id, x.languageCode])));
-      tick(Date.now());
-    });
+    const refresh = () =>
+      void Promise.all([db.vocabulary.toArray(), db.tracks.toArray()]).then(([v, t]) => {
+        set(v);
+        L(Object.fromEntries(t.map((x) => [x.id, x.languageCode])));
+        tick(Date.now());
+      });
+    refresh();
+    window.addEventListener("lhl-sync-complete", refresh);
     const timer = setInterval(() => tick(Date.now()), 30000);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("lhl-sync-complete", refresh);
+    };
   }, []);
   const due = getDueEntries(list, now),
     q = due.filter((v) =>

@@ -2095,3 +2095,19 @@ tests:
     reason: Exercise validation and sentence boundaries.
     lastReviewedOn: 2026-12-31
     reviewBy: 2027-06-30
+  - file: tests/features/sync/merge.test.ts
+    name: Sync merges devices, propagates deletion and protects concurrent edits
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Covers first connection, record updates and deletions.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
+  - file: tests/features/sync/server.test.ts
+    name: Pair devices with one-time code, isolate owners and enforce update versions
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Verifies SQL pairing ownership one-time use and concurrent changes.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
