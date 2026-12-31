@@ -1,4 +1,4 @@
-# Shadowing Space Importer
+# LHL YouTube Importer
 
 A Chrome Manifest V3 extension that imports YouTube captions into Shadowing Space using the viewer's own browser network.
 
@@ -10,6 +10,8 @@ A Chrome Manifest V3 extension that imports YouTube captions into Shadowing Spac
 4. Select this `extension/` folder.
 
 ## Usage
+
+This version sends directly to [LHL Language Learning](https://lamhoailinh.github.io/YTB-LANG-LEARNING/) by default. The original Shadowing Space extractor is preserved. It requires desktop Chrome/Chromium and does not run in iPhone Safari.
 
 1. Open any YouTube **watch** page (`/watch?v=…`).
 2. Click the `Shadowing Space` toolbar icon.
@@ -27,7 +29,7 @@ There are **no Chrome notifications**. Every outcome appears inline in the popup
 
 Right-click the toolbar icon → `Options` (or open from `chrome://extensions`). Choose where transcripts are delivered:
 
-- **Production · shadowing.space** (default)
+- **LHL Language Learning · GitHub Pages** (default)
 - **Localhost · http://localhost:3000** — for local `npm run dev`
 - **Custom / self-hosted** — any http(s) URL. The first save prompts for host permission.
 

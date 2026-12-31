@@ -5,11 +5,15 @@ export interface HandoffEnvelope<TPayload = unknown> {
   version: 1;
   createdAt: number;
   payload: TPayload;
+  destination?: string;
 }
 
 export declare function createEnvelope<TPayload>(
   payload: TPayload,
   now?: number,
+  destination?: string,
 ): HandoffEnvelope<TPayload>;
 
 export declare function isEnvelopeFresh(envelope: unknown, now?: number, ttlMs?: number): boolean;
+
+export declare function matchesDestination(envelope: unknown, locationHref: string): boolean;

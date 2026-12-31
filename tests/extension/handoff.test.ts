@@ -5,6 +5,7 @@ import {
   HANDOFF_STORAGE_KEY,
   HANDOFF_TTL_MS,
   isEnvelopeFresh,
+  matchesDestination,
 } from "../../extension/lib/handoff.js";
 
 const fakePayload = {
@@ -47,4 +48,19 @@ test("isEnvelopeFresh rejects malformed envelopes", () => {
   assert.equal(isEnvelopeFresh({ version: 2, createdAt: 0, payload: fakePayload }, 0), false);
   assert.equal(isEnvelopeFresh({ version: 1, createdAt: "x", payload: fakePayload }, 0), false);
   assert.equal(isEnvelopeFresh({ version: 1, createdAt: 0 }, 0), false);
+});
+
+test("LHL handoff binds transcript delivery to the selected import destination", () => {
+  const target = "https://lamhoailinh.github.io/YTB-LANG-LEARNING/?page=%2Fimport&source=extension";
+  const envelope = createEnvelope(fakePayload, 1000, target);
+  assert.equal(envelope.destination, target);
+  assert.equal(matchesDestination(envelope, target), true);
+  assert.equal(
+    matchesDestination(envelope, "https://www.shadowing.space/en/import?source=extension"),
+    false,
+  );
+  assert.equal(
+    matchesDestination(envelope, "https://lamhoailinh.github.io/YTB-LANG-LEARNING/"),
+    false,
+  );
 });

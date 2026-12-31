@@ -1,3 +1,4 @@
+import { apiUrl } from "./backend";
 import type {
   FetchTranscriptRequest,
   FetchTranscriptResponse,
@@ -57,7 +58,7 @@ async function parseResponse<T>(response: Response): Promise<T> {
 export async function fetchTranscriptTracks(
   input: FetchTranscriptRequest,
 ): Promise<FetchTranscriptResponse> {
-  const response = await fetch("/api/youtube/transcript/fetch", {
+  const response = await fetch(apiUrl("/api/youtube/transcript/fetch"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -69,14 +70,14 @@ export async function fetchTranscriptTracks(
 }
 
 export async function fetchProxyHealth(): Promise<ProxyHealthResponse> {
-  const response = await fetch("/api/proxy-health");
+  const response = await fetch(apiUrl("/api/proxy-health"));
   return parseResponse<ProxyHealthResponse>(response);
 }
 
 export async function fetchTranscriptSegments(
   input: ResolveTranscriptRequest,
 ): Promise<ResolveTranscriptResponse> {
-  const response = await fetch("/api/youtube/transcript/segments", {
+  const response = await fetch(apiUrl("/api/youtube/transcript/segments"), {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

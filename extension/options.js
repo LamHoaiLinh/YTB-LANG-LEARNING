@@ -11,7 +11,7 @@ function isAdvancedMode(mode) {
 }
 
 function readCurrentSelection() {
-  const mode = new FormData(form).get("mode") ?? "prod";
+  const mode = new FormData(form).get("mode") ?? "lhl";
   const customUrl = customUrlInput.value.trim();
   return { mode, customUrl };
 }
@@ -38,7 +38,7 @@ function refreshPreview() {
 
 async function load() {
   const stored = await chrome.storage.sync.get(["mode", "customUrl"]);
-  const mode = stored.mode ?? "prod";
+  const mode = stored.mode ?? "lhl";
   const modeInput = form.querySelector(`input[name="mode"][value="${mode}"]`);
   if (modeInput) modeInput.checked = true;
   customUrlInput.value = stored.customUrl ?? "";

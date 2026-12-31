@@ -69,11 +69,13 @@ if (process.argv.includes("--pages")) {
 }
 await mkdir("dist/server", { recursive: true });
 await build({
-  entryPoints: ["hosting/worker.ts"],
+  entryPoints: [
+    process.argv.includes("--public-api") ? "hosting/public-worker.ts" : "hosting/worker.ts",
+  ],
   bundle: true,
   format: "esm",
   platform: "browser",
-  outfile: "dist/server/index.js",
+  outfile: process.argv.includes("--public-api") ? "dist/server/public.js" : "dist/server/index.js",
   minify: true,
   alias: {
     "node:crypto": at("hosting/crypto.ts"),
@@ -104,4 +106,8 @@ try {
 } catch (e) {
   if (e.code !== "ENOENT") throw e;
 }
-console.log("Worker built: dist/server/index.js");
+console.log(
+  process.argv.includes("--public-api")
+    ? "Independent API built: dist/server/public.js"
+    : "Worker built: dist/server/index.js",
+);

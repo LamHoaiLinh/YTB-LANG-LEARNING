@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Shadowing Space Importer",
+  "name": "LHL YouTube Importer",
   "version": "0.3.1",
   "description": "Import YouTube captions into Shadowing Space using the viewer's own browser network.",
   "permissions": ["tabs", "scripting", "storage", "downloads"],
@@ -42,6 +42,7 @@
     },
     {
       "matches": [
+        "https://lamhoailinh.github.io/YTB-LANG-LEARNING/*",
         "https://shadowing.space/*",
         "https://www.shadowing.space/*",
         "http://localhost:3000/*",

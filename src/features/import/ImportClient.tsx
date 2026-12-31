@@ -1,5 +1,7 @@
 "use client";
 import { ImportTools } from "@/lab/ImportTools";
+import { hasPublicBackend, isPages } from "@/lib/backend";
+import { parseStrictYouTubeVideoId } from "@/server/youtube/url";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -254,7 +256,9 @@ export function ImportClient(): JSX.Element {
   const [isFetching, setIsFetching] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
   const [error, setError] = useState<ErrorDisplay | undefined>();
-  const [useProxy, setUseProxy] = useState(true);
+  const [useProxy, setUseProxy] = useState(!isPages());
+  const [preferredLanguage, setPreferredLanguage] = useState(locale);
+  const autoAvailable = !isPages() || hasPublicBackend();
   const [proxyStatus, setProxyStatus] = useState<ProxyHealthResponse | null>(null);
   const [proxyChecking, setProxyChecking] = useState(false);
   const extensionImportInFlightRef = useRef(false);
@@ -353,12 +357,12 @@ export function ImportClient(): JSX.Element {
     }
   };
 
-  const onFetchTracks = async () => {
+  const onFetchTracks = async (source = youtubeUrl, auto = false) => {
     setError(undefined);
     setFetchResult(null);
     setSelectedTrackToken("");
 
-    if (!youtubeUrl.trim()) {
+    if (!source.trim()) {
       setError({ message: t("errorUrlEmpty") });
       return;
     }
@@ -367,13 +371,15 @@ export function ImportClient(): JSX.Element {
 
     try {
       const data = await fetchTranscriptTracks({
-        url: youtubeUrl.trim(),
-        preferredLanguage: locale,
+        url: source.trim(),
+        preferredLanguage,
         useProxy,
       });
 
       setFetchResult(data);
-      setSelectedTrackToken(data.defaultTrackToken || data.tracks[0]?.token || "");
+      const selected = data.defaultTrackToken || data.tracks[0]?.token || "";
+      setSelectedTrackToken(selected);
+      if (auto && selected) await onImport(data, selected);
     } catch (requestError) {
       setError(normalizeApiError(requestError));
     } finally {
@@ -381,8 +387,8 @@ export function ImportClient(): JSX.Element {
     }
   };
 
-  const onImport = async () => {
-    if (!fetchResult || !selectedTrackToken) {
+  const onImport = async (metadata = fetchResult, token = selectedTrackToken) => {
+    if (!metadata || !token) {
       setError({ message: t("errorFetchFirst") });
       return;
     }
@@ -392,10 +398,10 @@ export function ImportClient(): JSX.Element {
 
     try {
       const trackTokensToTry = [
-        selectedTrackToken,
-        ...fetchResult.tracks
+        token,
+        ...metadata.tracks
           .map((track) => track.token)
-          .filter((token) => token !== selectedTrackToken),
+          .filter((candidateToken) => candidateToken !== token),
       ];
 
       let resolved: Awaited<ReturnType<typeof fetchTranscriptSegments>> | null = null;
@@ -404,7 +410,7 @@ export function ImportClient(): JSX.Element {
       for (const trackToken of trackTokensToTry) {
         try {
           const candidate = await fetchTranscriptSegments({
-            videoId: fetchResult.videoId,
+            videoId: metadata.videoId,
             trackToken,
             useProxy,
           });
@@ -429,22 +435,22 @@ export function ImportClient(): JSX.Element {
         throw lastRecoverableError ?? new ApiError(t("errorNoContent"), 404);
       }
 
-      if (resolved.track.token !== selectedTrackToken) {
+      if (resolved.track.token !== token) {
         setSelectedTrackToken(resolved.track.token);
       }
 
       const now = Date.now();
-      const mergedTracks = mergeTrackSummaries(fetchResult.tracks, resolved.track);
-      const mappedTracks = mapTracks(fetchResult.videoId, mergedTracks, now);
-      const targetTrackId = buildTrackId(fetchResult.videoId, resolved.track.token);
+      const mergedTracks = mergeTrackSummaries(metadata.tracks, resolved.track);
+      const mappedTracks = mapTracks(metadata.videoId, mergedTracks, now);
+      const targetTrackId = buildTrackId(metadata.videoId, resolved.track.token);
 
       const mappedSegments = mapSegments(targetTrackId, resolved.segments);
 
       const videoRecord: VideoRecord = {
-        id: fetchResult.videoId,
-        youtubeVideoId: fetchResult.videoId,
-        title: fetchResult.title,
-        thumbnailUrl: normalizeThumbnailUrl(fetchResult.thumbnailUrl),
+        id: metadata.videoId,
+        youtubeVideoId: metadata.videoId,
+        title: metadata.title,
+        thumbnailUrl: normalizeThumbnailUrl(metadata.thumbnailUrl),
         createdAt: now,
       };
 
@@ -455,7 +461,7 @@ export function ImportClient(): JSX.Element {
         segments: mappedSegments,
       });
 
-      const practiceUrl = `/practice/${fetchResult.videoId}/${encodeURIComponent(effectiveTargetTrackId)}`;
+      const practiceUrl = `/practice/${metadata.videoId}/${encodeURIComponent(effectiveTargetTrackId)}`;
       router.push(practiceUrl);
     } catch (requestError) {
       setError(normalizeApiError(requestError));
@@ -533,13 +539,48 @@ export function ImportClient(): JSX.Element {
       <h2>{t("title")}</h2>
       <p className="muted">{t("description")}</p>
 
+      {autoAvailable && (
+        <label className="field">
+          Ngôn ngữ phụ đề{" "}
+          <select value={preferredLanguage} onChange={(e) => setPreferredLanguage(e.target.value)}>
+            {[
+              ["en", "English"],
+              ["zh", "中文"],
+              ["ja", "日本語"],
+              ["ko", "한국어"],
+              ["vi", "Tiếng Việt"],
+              ["fr", "Français"],
+              ["de", "Deutsch"],
+              ["es", "Español"],
+              ["auto", "Tự chọn"],
+            ].map(([code, label]) => (
+              <option key={code} value={code}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <label className="field">
         <span>{t("youtubeUrlLabel")}</span>
         <input
           type="url"
           placeholder={t("youtubeUrlPlaceholder")}
           value={youtubeUrl}
-          onChange={(event) => setYoutubeUrl(event.target.value)}
+          onChange={(event) => {
+            setYoutubeUrl(event.target.value);
+            setFetchResult(null);
+            setSelectedTrackToken("");
+          }}
+          onPaste={(event) => {
+            const url = event.clipboardData.getData("text").trim();
+            if (autoAvailable && !isFetching && !isImporting && parseStrictYouTubeVideoId(url)) {
+              event.preventDefault();
+              setYoutubeUrl(url);
+              void onFetchTracks(url, true);
+            }
+          }}
+          disabled={isFetching || isImporting}
         />
       </label>
 
@@ -551,14 +592,23 @@ export function ImportClient(): JSX.Element {
           setSelectedTrackToken("");
         }}
       />
-      {typeof location !== "undefined" && location.pathname.startsWith("/YTB-LANG-LEARNING/") ? (
+      {!autoAvailable ? (
         <p>
-          Dán link rồi mở Nhập phụ đề để dùng bản chép lời YouTube, SRT hoặc VTT. Bạn cũng có thể
-          nhập JSON bên dưới.
+          Máy chủ tự lấy phụ đề chưa kết nối. Trên máy tính, tiện ích LHL Importer có thể gửi trực
+          tiếp phụ đề từ YouTube. Bạn cũng có thể nhập SRT, VTT hoặc JSON.
+          <a
+            href="https://github.com/LamHoaiLinh/YTB-LANG-LEARNING/tree/main/extension"
+            target="_blank"
+            rel="noreferrer"
+          >
+            {" "}
+            Hướng dẫn tiện ích Chrome
+          </a>
+          .
         </p>
       ) : (
         <>
-          <div className="proxy-row">
+          <div className="proxy-row" hidden={isPages()}>
             <label className="proxy-toggle">
               <input
                 type="checkbox"
@@ -599,15 +649,15 @@ export function ImportClient(): JSX.Element {
             <button
               className="btn primary"
               type="button"
-              onClick={onFetchTracks}
+              onClick={() => void onFetchTracks(youtubeUrl, true)}
               disabled={isFetching || isImporting}
             >
-              {isFetching ? t("fetching") : t("fetchTracks")}
+              {isFetching ? "Đang lấy phụ đề…" : "Lấy phụ đề và học"}
             </button>
             <button
               className="btn secondary"
               type="button"
-              onClick={onImport}
+              onClick={() => void onImport()}
               disabled={!canImport}
             >
               {isImporting ? t("importing") : t("importAndStart")}

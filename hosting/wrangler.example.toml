@@ -1,0 +1,12 @@
+name = "lhl-ytb-api"
+main = "../dist/server/public.js"
+compatibility_date = "2025-11-01"
+[vars]
+APP_ORIGIN = "https://lamhoailinh.github.io"
+[[d1_databases]]
+binding = "DB"
+database_name = "lhl-ytb-transfer"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+[triggers]
+crons = ["*/15 * * * *"]

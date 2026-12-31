@@ -36,6 +36,21 @@ function sleep(ms) {
   });
 }
 
+function matchesDestination(envelope, locationHref) {
+  if (!envelope?.destination) return false;
+  try {
+    const target = new URL(envelope.destination),
+      current = new URL(locationHref);
+    return (
+      target.origin === current.origin &&
+      target.pathname === current.pathname &&
+      Array.from(target.searchParams).every(([k, v]) => current.searchParams.get(k) === v)
+    );
+  } catch {
+    return false;
+  }
+}
+
 async function deliverHandoff() {
   let stored;
   try {
@@ -54,6 +69,7 @@ async function deliverHandoff() {
     return;
   }
 
+  if (!matchesDestination(envelope, window.location.href)) return;
   console.info(LOG_PREFIX, "delivering handoff", {
     segments: envelope.payload?.segments?.length ?? 0,
   });

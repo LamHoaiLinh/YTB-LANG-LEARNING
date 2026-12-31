@@ -4,7 +4,9 @@
 
 // Must stay on the www host: production redirects shadowing.space → www.shadowing.space,
 // and the bridge content script in manifest.json only runs on the host the tab lands on.
-export const DEFAULT_IMPORT_ENDPOINT = "https://www.shadowing.space/en/import?source=extension";
+export const DEFAULT_IMPORT_ENDPOINT =
+  "https://lamhoailinh.github.io/YTB-LANG-LEARNING/?page=%2Fimport&source=extension";
+export const UPSTREAM_IMPORT_ENDPOINT = "https://www.shadowing.space/en/import?source=extension";
 export const LOCAL_IMPORT_ENDPOINT = "http://localhost:3000/en/import?source=extension";
 
 const ALLOWED_PROTOCOLS = new Set(["http:", "https:"]);
@@ -40,6 +42,8 @@ export function resolveImportEndpoint(settings) {
   if (!settings || typeof settings !== "object") {
     return DEFAULT_IMPORT_ENDPOINT;
   }
+
+  if (settings.mode === "prod") return UPSTREAM_IMPORT_ENDPOINT;
 
   if (settings.mode === "localhost") {
     return LOCAL_IMPORT_ENDPOINT;

@@ -1,4 +1,5 @@
 "use client";
+import { apiUrl, hasPublicBackend, isPages } from "@/lib/backend";
 import { useEffect, useState } from "react";
 import { parseStrictYouTubeVideoId } from "@/server/youtube/url";
 import { useRouter } from "@/i18n/navigation";
@@ -95,7 +96,9 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
       if (playlist) {
         const key = new URL(url).searchParams.get("list");
         if (!key) throw Error("Hãy dán URL có list= vào ô YouTube");
-        const data = await (await fetch("/api/playlist?list=" + encodeURIComponent(key))).json();
+        const data = await (
+          await fetch(apiUrl("/api/playlist?list=" + encodeURIComponent(key)))
+        ).json();
         if (data.error) throw Error(data.error);
         await db.courses.put({
           key,
@@ -145,11 +148,7 @@ export function ImportTools({ url, choose }: { url: string; choose: (v: string) 
   }
   return (
     <div className="lab">
-      <details
-        hidden={
-          typeof location !== "undefined" && location.pathname.startsWith("/YTB-LANG-LEARNING/")
-        }
-      >
+      <details hidden={isPages() && !hasPublicBackend()}>
         <summary>Khóa học từ playlist · {courses.length}</summary>
         <input placeholder="Tên khóa học" value={name} onChange={(e) => N(e.target.value)} />
         <button disabled={busy} onClick={() => void run(true)}>

@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS transfer_ticket (id TEXT PRIMARY KEY, code_hash TEXT UNIQUE NOT NULL, expires INTEGER NOT NULL, claimed INTEGER NOT NULL DEFAULT 0);
+CREATE INDEX IF NOT EXISTS ticket_expiry ON transfer_ticket(expires);
+CREATE TABLE IF NOT EXISTS transfer_part (ticket TEXT NOT NULL REFERENCES transfer_ticket(id) ON DELETE CASCADE, seq INTEGER NOT NULL, data TEXT NOT NULL, PRIMARY KEY(ticket,seq));
+CREATE TABLE IF NOT EXISTS transfer_limit (scope TEXT NOT NULL, bucket INTEGER NOT NULL, count INTEGER NOT NULL, PRIMARY KEY(scope,bucket));

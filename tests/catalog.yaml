@@ -288,11 +288,11 @@ tests:
     lastReviewedOn: 2026-04-16
     reviewBy: 2026-10-16
   - file: tests/extension/endpoint.test.ts
-    name: DEFAULT_IMPORT_ENDPOINT targets www.shadowing.space so the bridge content script matches the final URL
+    name: LHL default import URL opens the GitHub Pages import screen
     category: unit
     validity: reasonable
     owner: shadowing-team
-    reason: Regression guard for the apex→www redirect that otherwise prevents the bridge content script from delivering the popup handoff.
+    reason: Prevents sending captions to the original project instead of the LHL import page.
     lastReviewedOn: 2026-04-16
     reviewBy: 2026-10-16
   - file: tests/extension/endpoint.test.ts
@@ -2109,5 +2109,38 @@ tests:
     validity: reasonable
     owner: shadowing-team
     reason: Verifies SQL pairing ownership one-time use and concurrent changes.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
+  - file: tests/features/sync/relay.test.ts
+    name: one-time relay transfers multilingual data, denies replay and invalid packets, and cleans expired tickets
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Checks one-use code, long Unicode data, expiry and invalid packets.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
+  - file: tests/lib/backend.test.ts
+    name: Pages accepts only a configured HTTPS origin and directs API requests to it
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Prevents invalid origins and ensures static API requests use configured backend.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
+  - file: tests/features/sync/public-api.test.ts
+    name: independent API accepts Pages CORS, uses original caption service without login, and excludes private sync
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures no account is needed, the Pages origin works and private endpoints stay disabled.
+    lastReviewedOn: 2026-12-31
+    reviewBy: 2027-06-30
+
+  - file: tests/extension/handoff.test.ts
+    name: LHL handoff binds transcript delivery to the selected import destination
+    category: unit
+    validity: reasonable
+    owner: shadowing-team
+    reason: Ensures pending captions only reach the intended app.
     lastReviewedOn: 2026-12-31
     reviewBy: 2027-06-30

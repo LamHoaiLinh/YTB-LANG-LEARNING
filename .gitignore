@@ -30,3 +30,5 @@ public/swe-worker-*.js.map
 dist/
 .openai/
 __pycache__/
+hosting/wrangler.toml
+.dev.vars

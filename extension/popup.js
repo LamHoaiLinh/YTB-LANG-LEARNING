@@ -288,7 +288,7 @@ async function deliverToImportTab(payload) {
   // Stash the payload in chrome.storage.local. The destination page's bridge
   // content script reads this on load and posts it into the React app, which
   // means the popup is free to close immediately when the new tab takes focus.
-  const envelope = createEnvelope(payload);
+  const envelope = createEnvelope(payload, Date.now(), endpoint);
   await chrome.storage.local.set({ [HANDOFF_STORAGE_KEY]: envelope });
   appendLog("info", "Payload stashed for handoff", {
     endpoint,

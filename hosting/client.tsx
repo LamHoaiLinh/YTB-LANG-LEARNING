@@ -1,3 +1,4 @@
+import { loadBackend, hasPublicBackend } from "../src/lib/backend";
 import { page } from "./navigation";
 import React from "react";
 import { createRoot } from "react-dom/client";
@@ -56,7 +57,12 @@ function App() {
             <section className="card lab">
               <h2>Hướng dẫn học</h2>
               <ol>
-                <li>Dán link YouTube tại Thêm video, chọn phụ đề hoặc nhập phụ đề từ thiết bị.</li>
+                <li>
+                  Dán link YouTube tại Thêm video.{" "}
+                  {hasPublicBackend()
+                    ? "Ứng dụng sẽ tìm phụ đề có sẵn."
+                    : "Có thể dùng tiện ích Chrome hoặc nhập tệp phụ đề trong lúc chưa kết nối máy chủ."}
+                </li>
                 <li>Chọn câu và tốc độ, chỉnh vòng lặp, khoảng nghỉ và mốc thời gian.</li>
                 <li>Tra nghĩa, lưu từ hoặc cụm từ, luyện nghe và làm bài tập.</li>
                 <li>Ôn tập chung theo lịch SRS.</li>
@@ -87,4 +93,4 @@ function App() {
     </IntlProvider>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+void loadBackend().finally(() => createRoot(document.getElementById("root")!).render(<App />));
